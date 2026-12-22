@@ -193,3 +193,18 @@ targetSdk 36, 58 MB, 7 dex files — static analysis only, never run.
   `{"conversationIds":[]}`) and `chatGetConversationStarters`
   (database error creating starters) — requests reach the backend,
   failures are upstream, not CLI payload errors.
+- Multi-turn / media / extraction deep test 2026-12-23 (fresh jar,
+  deleted after): 3-turn recall chain 3/3 exact (store → recall →
+  arithmetic on stored value), conversation then deleted;
+  `chatLoadResponses` extraction OK. **Image generation GREEN** via
+  chat stream: `cardAttachment` events carry `jsonData` with
+  `image_chunk{imageUrl (relative), progress, mimeType, imageModel:
+  imagine_x_1}`, 1024×1024; final chunk progress=100; download at
+  `https://assets.x.ai/<imageUrl>` with session cookies (verified
+  106,888-byte JPEG, visually correct). `extract_media()` added to
+  the CLI. Note: prompt phrasing matters — "Generate an image of…"
+  returned an empty stream once; "Draw a…" generated reliably.
+  `MODEL_MODE_IMAGINE` is Model-not-found on this account; use FAST.
+  **Video generation plan-blocked**: quota `video720p available:
+  false, remainingQueries: 0` (maxVideoDurationSeconds 15); chat
+  reply states video isn't available on the current plan.

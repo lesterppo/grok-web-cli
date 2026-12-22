@@ -119,3 +119,24 @@ class TestMockDispatchEveryAction(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestExtractMedia(unittest.TestCase):
+    def test_card_attachment_image(self):
+        card = {"type": "create_image", "cardType": "generated_image_card",
+                "resolution": {"width": 1024, "height": 1024},
+                "image_chunk": {"imageUrl": "users/u/generated/x/image.jpg",
+                                "progress": 100, "mimeType": "image/jpeg",
+                                "imageModel": "imagine_x_1"}}
+        events = [
+            {"result": {"response": {"cardAttachment":
+                {"jsonData": json.dumps({**card, "image_chunk":
+                    {**card["image_chunk"], "progress": 50}})}}}},
+            {"result": {"response": {"cardAttachment":
+                {"jsonData": json.dumps(card)}}}},
+        ]
+        media = grok.extract_media(events)
+        self.assertEqual(len(media), 1)
+        self.assertEqual(media[0]["url"],
+                         "https://assets.x.ai/users/u/generated/x/image.jpg")
+        self.assertEqual(media[0]["model"], "imagine_x_1")

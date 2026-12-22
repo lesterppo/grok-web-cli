@@ -752,6 +752,50 @@ def collect_stream(events, conversation_id=None):
     text = final_text or "".join(tokens)
     return text.strip(), conversation_id, response_id
 
+ASSETS_BASE = "https://assets.x.ai/"
+
+def extract_media(events):
+    """Extract generated-media descriptors from chat stream events.
+    Verified live 2026-12-23: image generation arrives as cardAttachment
+    events whose jsonData holds image_chunk{imageUrl (relative path),
+    progress, mimeType, imageModel}; final chunk progress=100.
+    Download URL = ASSETS_BASE + imageUrl. Also collects
+    modelResponse.generatedImageUrls when present."""
+    media, seen = [], set()
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+        result = ev.get("result") or {}
+        resp = result.get("response") or result
+        mr = resp.get("modelResponse") or {}
+        for url in mr.get("generatedImageUrls") or []:
+            if url not in seen:
+                seen.add(url)
+                media.append({"kind": "image", "url": url})
+        ca = resp.get("cardAttachment") or {}
+        if ca.get("jsonData"):
+            try:
+                card = json.loads(ca["jsonData"])
+            except Exception:
+                continue
+            chunk = card.get("image_chunk") or {}
+            if chunk.get("progress") == 100 and chunk.get("imageUrl"):
+                url = ASSETS_BASE + chunk["imageUrl"].lstrip("/")
+                if url not in seen:
+                    seen.add(url)
+                    media.append({"kind": "image", "url": url,
+                                  "mime": chunk.get("mimeType"),
+                                  "model": chunk.get("imageModel"),
+                                  "resolution": card.get("resolution")})
+            vchunk = card.get("video_chunk") or {}
+            if vchunk.get("progress") == 100 and vchunk.get("videoUrl"):
+                url = ASSETS_BASE + vchunk["videoUrl"].lstrip("/")
+                if url not in seen:
+                    seen.add(url)
+                    media.append({"kind": "video", "url": url,
+                                  "mime": vchunk.get("mimeType")})
+    return media
+
 def grok_chat_http(prompt, model=MODEL_FAST, conv_file=None, fresh=False,
                    temporary=False):
     auth = load_auth()
