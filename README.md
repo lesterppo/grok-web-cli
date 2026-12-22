@@ -2,7 +2,14 @@
 
 Browser-cookie authenticated CLI for [Grok](https://grok.com) (xAI). No API key needed.
 
-Uses Playwright to automate a headless Chromium browser with Firefox `sso` cookies for authentication.
+Two backends, same Firefox `sso` cookie auth:
+
+- **Browser (default)**: Playwright automates headless Chromium and reads the DOM.
+- **HTTP (`--http`)**: talks directly to grok.com's `/rest/` JSON backend
+  (mapped 2026-12-22 via Colab browser capture + bundle analysis; see
+  [docs/BACKEND.md](docs/BACKEND.md)). Stdlib only, no Playwright needed.
+  Authenticated chat is implemented from the web client's own serializers
+  and still awaits one signed-in end-to-end verification.
 
 ## Quick Start
 
@@ -16,6 +23,13 @@ python grok.py --login
 
 # Send a prompt
 python grok.py "Explain quantum computing in one sentence."
+
+# Direct HTTP backend + backend introspection
+python grok.py --http "Explain quantum computing in one sentence."
+python grok.py --models        # POST /rest/models
+python grok.py --list          # GET /rest/app-chat/conversations
+python grok.py --rate-limits   # POST /rest/rate-limits
+python grok.py --doctor        # session + backend classification
 
 # Agent-native token-efficient output (JSON pointer, ~50 tokens)
 python grok.py -o /tmp/out.md "What is the meaning of life?"
@@ -40,7 +54,10 @@ cat /tmp/out.md
 python grok.py [OPTIONS] [PROMPT]
 
 Options:
-  -m, --model MODEL    Model to use (default: fast)
+  -m, --model MODEL    Model name (default: fast; see --models)
+  --backend {browser,http}  Backend (default: browser); --http is a shortcut
+  --models / --list / --rate-limits / --doctor   HTTP backend introspection
+  --import-cookies FILE  Import a grok.com cookie jar you exported yourself
   -c, --conv FILE      Conversation state file for multi-turn
   --new                Start fresh conversation
   -o, --output FILE    Write response to file (stdout gets JSON pointer)

@@ -1,0 +1,109 @@
+# Grok backend map (grok.com web app)
+
+Mapped 2026-12-22 by running the Grok web app under browser automation on
+Google Colab (Playwright/Chromium, network capture, unauthenticated) plus
+static analysis of the 164 JS chunks served from `cdn.grok.com` (11 MB).
+No credentials were used or recorded; endpoint shapes only.
+
+## Android emulator on Colab: not viable (measured)
+
+Colab CPU session: x86_64, 2 vCPU, 12 GB RAM, 108 GB disk — but **no
+`/dev/kvm` and no `vmx`/`svm` flags**. The Grok Android app (`ai.x.grok`)
+would run under pure software emulation (and its arm64 splits would need
+binary translation), with Play Integrity / Google sign-in as further gates.
+Browser automation is the working route on Colab: Chromium runs after
+`playwright install --with-deps chromium` (the `--with-deps` apt step is
+required; bare install fails on `libatk-1.0.so.0`).
+
+## Transport shape
+
+- Base: `https://grok.com`, JSON over HTTPS, cookie auth (`sso` JWT +
+  `sso-rw`, `cf_clearance`).
+- The `/rest/` API is gRPC-gateway style. Errors:
+  `{"code": <grpc code>, "message": "...", "details": []}`.
+  Unauthenticated: HTTP 401, code 16,
+  `No credentials presented. [WKE=unauthenticated:no-credentials]`.
+- Every `/rest/` request from the web client carries
+  `x-xai-request-id: <uuid4>`. No `x-statsig-id` (or similar signature
+  header) exists in the current bundles.
+- Chat responses are **newline-delimited JSON** streams. Each line:
+  `{"result": {"response": {...}, "conversation": {...}, "title": {...}}}`
+  or `{"error": {...}}`. `result.response.token` is the text delta
+  (`isThinking: true` marks thinking tokens);
+  `result.response.modelResponse` carries `responseId`, `message`
+  (full text), `sender`, `parentResponseId`, `thinkingTrace`, search
+  results, etc. `result.conversation.conversationId` identifies the thread.
+- Guest mode: the editor renders signed-out and
+  `POST /rest/suggestions/stream` answers unauthenticated (NDJSON,
+  `result.grokCompletion.text`), but submitting a prompt hits a sign-up
+  wall — no guest chat completion call is made.
+
+## Core endpoints (verified live unauthenticated, or from client serializers)
+
+| Method | Path | Body / query | Notes |
+|---|---|---|---|
+| GET | `/api/auth/session` | — | `{"status": ...}`; 200 signed-out |
+| POST | `/api/auth/oauth/id-token/nonce` | `{provider}` | `{nonce, lastLoggedInWith}` |
+| GET | `/api/last-logged-in` | — | `{lastLoggedInWith}` |
+| POST | `/rest/models` | `{locale}` | GET is 501; returns `models[]`, `unavailableModels[]`, `defaultFreeModel`, `defaultProModel`, `defaultAnonModel`, `defaultHeavyModel`, mode defaults |
+| POST | `/rest/rate-limits` | `{modelName, requestKind?}` | `remainingQueries`, `windowSizeSeconds`, `waitTimeSeconds`, token limits |
+| GET | `/rest/app-chat/conversations` | `pageSize, pageToken, searchQuery, workspaceId, filterIsStarred, kind, ...` | `{conversations[], nextPageToken}`; 401 signed-out |
+| POST | `/rest/app-chat/conversations/new` | see below | create + first response, NDJSON stream; 401 signed-out |
+| POST | `/rest/app-chat/conversations/{id}/responses` | see below | follow-up, NDJSON stream |
+| GET | `/rest/app-chat/conversations/{id}` | `includeWorkspaces, rid` | single conversation |
+| DELETE | `/rest/app-chat/conversations/{id}` | `deleteMedia` | |
+| POST | `/rest/app-chat/conversations/{id}/load-responses` | `{responseIds}` | `{responses[]}` |
+| GET | `/rest/user-settings` | — | POST to set |
+| GET | `/rest/automations` | — | fired by home page even signed-out (401) |
+| POST | `/rest/suggestions/stream` | `{query, acceptedTypes[{type, maxItems}], conversation?, userProfile?}` | works signed-out |
+
+`POST /rest/app-chat/conversations/new` body fields (client serializer;
+all optional except `message`/`modelName` in practice):
+`systemPromptName, temporary, modelName, message, fileAttachments,
+imageAttachments, disableSearch, enableImageGeneration, returnImageBytes,
+returnRawGrokInXaiRequest, enableImageStreaming, imageGenerationCount,
+forceConcise, toolOverrides, enableSideBySide, sendFinalMetadata,
+customInstructions, customPersonality, deepsearchPreset, imageEditUri,
+isReasoning, webpageUrls, imageEditUris, workspaceIds,
+disableTextFollowUps, disableArtifact, responseMetadata,
+disableArtifactDiff, doForceTriggerArtifact, isFromGrokFiles,
+selectedFileTextContent(+Start/EndPosition), disableMemory,
+forceSideBySide, modelsUserCanUse, modelMode, skipResponseCache,
+isAsyncChat, enableNsfw, isKidsMode, supportedFastTools, isRegenRequest,
+templateId, disableSelfHarmShortCircuit, collectionIds, connectorIds,
+connectors, disabledConnectorIds, deviceEnvInfo, modelOverrideKey,
+browserGeoLocation, disablePersonalization, modeId, enabledSkills,
+imagineCanvasContext, linkQuery, mediaGenInput, kind, enableWatermark`.
+
+Follow-up `POST .../responses` body is the same family plus
+`parentResponseId, parentQuotedText, metadata, followUpType,
+resumeResponseId, threadParentId, skipCancelCurrentInflightRequests`
+(minus `temporary`).
+
+## Full surface
+
+521 distinct `/rest/` + `/api/` paths appear in the home-page bundles.
+Largest groups: `/rest/media` 91, `/rest/app-chat` 79, `/rest/auth` 34,
+`/rest/workspaces` 27, `/rest/connectors` 23, `/rest/voice` 22,
+`/rest/grok-for-teams` 19, `/rest/app-deployer` 16, `/rest/github` 16,
+`/rest/subscriptions` 16, `/rest/user-skills` 16, `/rest/agent-sandbox`
+14, `/rest/tasks` 9, `/rest/automations` 8. The generated client in the
+bundles names each operation (e.g. `chatCreateConversationAndRespond`,
+`chatAddResponse`, `modelsGetModels`, `rateLimitsGetRateLimits`), so any
+of these can be wired up the same way as the core set.
+
+## What the CLI now does with this
+
+`grok.py --http` talks to this backend directly (stdlib only, same cookie
+auth as browser mode): `--models`, `--list`, `--rate-limits`, `--doctor`,
+chat + multi-turn via `conversationId`/`parentResponseId` in the `-c`
+state file, and `--import-cookies FILE` for a jar you export yourself
+(Netscape/JSON/Cookie-header; stored mode-600). Errors are classified:
+`auth-expired` (401), `bot-blocked` (403 + Cloudflare challenge),
+`forbidden`, `rate-limited` (429), `not-found`.
+
+**Unverified leg:** the authenticated chat stream has not yet been run
+against a live signed-in session — payloads come from the web client's
+own serializers and the unauthenticated boundary is verified live, but a
+signed-in end-to-end reply still needs one run with a real `sso` session.
+Browser (DOM) mode remains the default until that passes.

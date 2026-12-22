@@ -9,7 +9,9 @@ A Playwright-based CLI for [Grok](https://grok.com) (xAI) that uses browser cook
 ## Architecture
 
 ```
-grok.py                   # Single-file CLI (~570 lines)
+grok.py                   # Single-file CLI (~870 lines)
+  ├── GrokHTTP / collect_stream()  # /rest/ HTTP backend + NDJSON parser
+  ├── parse_cookie_jar()    # Netscape/JSON/Cookie-header import
   ├── find_firefox_profiles()   # Cross-platform Firefox profile discovery
   ├── extract_firefox_cookies() # SQLite cookie extraction
   ├── load_auth()               # Cookie cache + auto-extraction
@@ -25,7 +27,7 @@ grok.py                   # Single-file CLI (~570 lines)
 
 ## Key Design Decisions
 
-- **Playwright over Direct HTTP**: Grok's API endpoints return Next.js SPA HTML — direct API calls don't work without proper reverse-engineering
+- **Direct HTTP backend exists** (mapped 2026-12-22, docs/BACKEND.md): grok.com serves a real `/rest/` JSON API (gRPC-gateway errors, NDJSON chat streams, `x-xai-request-id` header, no statsig signature in current bundles). The old claim that API endpoints return SPA HTML is wrong — that was true only of unknown paths. `--http` mode uses it; browser DOM mode stays default until a signed-in HTTP chat run is verified live.
 - **Firefox over Chrome**: Chrome encrypts cookies with DPAPI (Windows) / Keychain (macOS). Firefox SQLite is readable cross-platform.
 - **message-bubble selector**: Grok renders chat messages as `<div class="message-bubble">`. The last one is always the assistant response.
 - **TipTap editor**: Grok uses a contenteditable `div.tiptap.ProseMirror` for input, not a standard `<textarea>`. Uses `page.keyboard.type()`.

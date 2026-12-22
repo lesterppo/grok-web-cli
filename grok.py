@@ -8,7 +8,9 @@ Setup:
   python grok.py --login            # One-time: sign in via visible browser
   
 Usage:
-  python grok.py "prompt"                              # Send a prompt
+  python grok.py "prompt"                              # Send a prompt (browser backend)
+  python grok.py --http "prompt"                       # Direct /rest/ HTTP backend
+  python grok.py --models | --list | --rate-limits | --doctor
   python grok.py -o /tmp/out.md "prompt"               # JSON pointer output (agent-native)
   python grok.py -c chat.json "multi-turn prompt"      # Conversation persistence
   python grok.py --brief "concise answer"              # Terse mode
@@ -493,6 +495,260 @@ def grok_chat(prompt, model=MODEL_FAST, conv_file=None, fresh=False):
     return response_text, elapsed
 
 
+# ---------------------------------------------------------------------------
+# HTTP backend (mapped 2026-12-22: Colab browser capture + JS bundle analysis;
+# see docs/BACKEND.md). Stdlib only. Auth = same sso cookies as browser mode.
+# Authenticated chat leg is implemented from the web client's own request
+# serializers; it still needs a live signed-in verification (see BACKEND.md).
+# ---------------------------------------------------------------------------
+import urllib.request, urllib.error, uuid
+
+class GrokHTTPError(Exception):
+    def __init__(self, code, msg, status=None):
+        super().__init__(msg)
+        self.code, self.msg, self.status = code, msg, status
+
+def classify_http_error(status, body_text):
+    """Map a grok.com error response to a stable machine-readable code."""
+    low = (body_text or "").lower()
+    if status == 401 or "unauthenticated" in low or "no credentials" in low:
+        return "auth-expired"
+    if status == 403 and ("cloudflare" in low or "challenge" in low or "cf-" in low):
+        return "bot-blocked"
+    if status == 403:
+        return "forbidden"
+    if status == 429:
+        return "rate-limited"
+    if status == 404:
+        return "not-found"
+    return f"http-{status}"
+
+def parse_cookie_jar(text):
+    """Parse a user-supplied cookie jar: Netscape cookies.txt, JSON list/dict,
+    or a raw Cookie header line. Returns {name: value} for grok.com cookies
+    (all cookies when the format carries no domain)."""
+    text = text.strip()
+    cookies = {}
+    if not text:
+        return cookies
+    if text[0] in "[{":
+        data = json.loads(text)
+        if isinstance(data, dict) and "cookies" in data:
+            data = data["cookies"]
+        if isinstance(data, dict):
+            return {str(k): str(v) for k, v in data.items()}
+        for c in data:
+            if isinstance(c, dict) and c.get("name"):
+                dom = c.get("domain", "")
+                if not dom or "grok.com" in dom:
+                    cookies[c["name"]] = str(c.get("value", ""))
+        return cookies
+    if "\t" in text:  # Netscape
+        for line in text.splitlines():
+            if not line or line.startswith("#") and not line.startswith("#HttpOnly_"):
+                continue
+            parts = line.replace("#HttpOnly_", "").split("\t")
+            if len(parts) >= 7 and "grok.com" in parts[0]:
+                cookies[parts[5]] = parts[6].strip().strip('"')
+        return cookies
+    for pair in text.split(";"):  # Cookie header
+        if "=" in pair:
+            k, v = pair.split("=", 1)
+            cookies[k.strip()] = v.strip().strip('"')
+    return cookies
+
+def save_auth_cookies(cookies):
+    DIR.mkdir(parents=True, exist_ok=True)
+    AUTH_FILE.write_text(json.dumps({"cookies": cookies}))
+    try:
+        os.chmod(AUTH_FILE, 0o600)
+    except Exception:
+        pass
+
+class GrokHTTP:
+    """Direct client for grok.com's /rest/ JSON backend (gRPC-gateway style:
+    errors are {"code": int, "message": str, "details": []}; chat streams
+    are newline-delimited JSON)."""
+
+    def __init__(self, auth=None, timeout=180, opener=None):
+        self.cookies = (auth or load_auth()).get("cookies", {})
+        self.timeout = timeout
+        self._opener = opener  # injectable for tests
+
+    def _headers(self, extra=None):
+        h = {
+            "User-Agent": UA,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Origin": BASE_URL,
+            "Referer": BASE_URL + "/",
+            "x-xai-request-id": str(uuid.uuid4()),
+        }
+        if self.cookies:
+            h["Cookie"] = "; ".join(f"{k}={v}" for k, v in self.cookies.items())
+        if extra:
+            h.update(extra)
+        return h
+
+    def _open(self, req):
+        if self._opener is not None:
+            return self._opener(req)
+        return urllib.request.urlopen(req, timeout=self.timeout)
+
+    def request_json(self, method, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(BASE_URL + path, data=data,
+                                     headers=self._headers(), method=method)
+        try:
+            with self._open(req) as r:
+                text = r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            text = e.read().decode("utf-8", "replace")
+            raise GrokHTTPError(classify_http_error(e.code, text),
+                                text[:300], e.code)
+        except urllib.error.URLError as e:
+            raise GrokHTTPError("network", str(e)[:300])
+        return json.loads(text) if text.strip() else {}
+
+    def stream_chat(self, path, body):
+        """POST a chat request; yield parsed NDJSON events."""
+        req = urllib.request.Request(BASE_URL + path,
+                                     data=json.dumps(body).encode(),
+                                     headers=self._headers(), method="POST")
+        try:
+            resp = self._open(req)
+        except urllib.error.HTTPError as e:
+            text = e.read().decode("utf-8", "replace")
+            raise GrokHTTPError(classify_http_error(e.code, text),
+                                text[:300], e.code)
+        except urllib.error.URLError as e:
+            raise GrokHTTPError("network", str(e)[:300])
+        with resp:
+            for raw in resp:
+                line = raw.decode("utf-8", "replace").strip() \
+                    if isinstance(raw, (bytes, bytearray)) else raw.strip()
+                if not line:
+                    continue
+                try:
+                    yield json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+
+    # -- mapped endpoints ---------------------------------------------------
+    def session_status(self):
+        return self.request_json("GET", "/api/auth/session")
+
+    def models(self, locale="en"):
+        return self.request_json("POST", "/rest/models", {"locale": locale})
+
+    def rate_limits(self, model=MODEL_FAST):
+        return self.request_json("POST", "/rest/rate-limits",
+                                 {"modelName": model})
+
+    def list_conversations(self, page_size=20, page_token=None):
+        q = f"?pageSize={int(page_size)}"
+        if page_token:
+            q += f"&pageToken={urllib.request.quote(str(page_token))}"
+        return self.request_json("GET", "/rest/app-chat/conversations" + q)
+
+    def get_conversation(self, conversation_id):
+        return self.request_json(
+            "GET", f"/rest/app-chat/conversations/{conversation_id}")
+
+    def delete_conversation(self, conversation_id):
+        return self.request_json(
+            "DELETE", f"/rest/app-chat/conversations/{conversation_id}")
+
+    def chat(self, prompt, model=MODEL_FAST, conversation_id=None,
+             parent_response_id=None, temporary=False, disable_search=False):
+        """Send one message. Returns (text, conversation_id, response_id).
+        New conversation: POST /rest/app-chat/conversations/new
+        Follow-up:        POST /rest/app-chat/conversations/{id}/responses"""
+        if _BRIEF:
+            prompt = "Be concise. " + prompt
+        if conversation_id:
+            path = f"/rest/app-chat/conversations/{conversation_id}/responses"
+            body = {
+                "message": prompt, "modelName": model,
+                "parentResponseId": parent_response_id,
+                "disableSearch": disable_search,
+                "enableImageGeneration": False, "imageAttachments": [],
+                "fileAttachments": [], "enableImageStreaming": False,
+                "forceConcise": False, "enableSideBySide": False,
+                "sendFinalMetadata": True, "isReasoning": False,
+                "disableTextFollowUps": True, "disableMemory": False,
+                "isAsyncChat": False,
+            }
+        else:
+            path = "/rest/app-chat/conversations/new"
+            body = {
+                "temporary": temporary, "modelName": model,
+                "message": prompt, "fileAttachments": [],
+                "imageAttachments": [], "disableSearch": disable_search,
+                "enableImageGeneration": False, "returnImageBytes": False,
+                "enableImageStreaming": False, "forceConcise": False,
+                "enableSideBySide": False, "sendFinalMetadata": True,
+                "isReasoning": False, "disableTextFollowUps": True,
+                "disableMemory": False, "isAsyncChat": False,
+            }
+        body = {k: v for k, v in body.items() if v is not None}
+        return collect_stream(self.stream_chat(path, body),
+                              conversation_id)
+
+def collect_stream(events, conversation_id=None):
+    """Fold NDJSON chat events into (text, conversation_id, response_id).
+    Event shape: {"result": {"response": {"token": delta, "isThinking": bool,
+    "modelResponse": {"responseId":..., "message": full, ...},
+    "userResponse": {...}}, "conversation": {"conversationId":...},
+    "title": {...}}, "error": {...}}"""
+    tokens, final_text, response_id = [], "", None
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+        if ev.get("error"):
+            err = ev["error"]
+            msg = err.get("message", str(err)) if isinstance(err, dict) else str(err)
+            raise GrokHTTPError(classify_http_error(401 if "credential" in msg.lower() else 400, msg), msg[:300])
+        result = ev.get("result") or {}
+        conv = result.get("conversation") or {}
+        if conv.get("conversationId"):
+            conversation_id = conv["conversationId"]
+        resp = result.get("response") or {}
+        model_resp = resp.get("modelResponse") or {}
+        if model_resp.get("responseId"):
+            response_id = model_resp["responseId"]
+        if model_resp.get("message"):
+            final_text = model_resp["message"]
+        tok = resp.get("token")
+        if tok and not resp.get("isThinking"):
+            tokens.append(tok)
+    text = final_text or "".join(tokens)
+    return text.strip(), conversation_id, response_id
+
+def grok_chat_http(prompt, model=MODEL_FAST, conv_file=None, fresh=False):
+    auth = load_auth()
+    if not auth.get("cookies", {}).get("sso"):
+        fail("no-auth", "Not logged in. Run: python grok.py --login "
+                        "(or --import-cookies FILE)")
+    conv = {} if fresh else load_conv(conv_file)
+    client = GrokHTTP(auth)
+    started = time.time()
+    try:
+        text, conv_id, resp_id = client.chat(
+            prompt, model=model,
+            conversation_id=conv.get("conversationId"),
+            parent_response_id=conv.get("parentResponseId"))
+    except GrokHTTPError as e:
+        fail(e.code, e.msg)
+    if conv_id:
+        conv["conversationId"] = conv_id
+        conv["url"] = f"{BASE_URL}/chat/{conv_id}"
+    if resp_id:
+        conv["parentResponseId"] = resp_id
+    save_conv(conv_file, conv)
+    return text, time.time() - started
+
+
 def main():
     global _Q, _BRIEF
     
@@ -500,8 +756,22 @@ def main():
         description="Grok Web CLI — browser-cookie auth for grok.com"
     )
     parser.add_argument("prompt", nargs="?", help="Prompt to send")
-    parser.add_argument("-m", "--model", default=MODEL_FAST, choices=MODELS,
-                        help=f"Model (default: {MODEL_FAST})")
+    parser.add_argument("-m", "--model", default=MODEL_FAST,
+                        help=f"Model name (default: {MODEL_FAST}; see --models)")
+    parser.add_argument("--backend", choices=["browser", "http"], default="browser",
+                        help="browser = Playwright DOM (default); http = direct /rest/ backend")
+    parser.add_argument("--http", action="store_true",
+                        help="Shortcut for --backend http")
+    parser.add_argument("--models", action="store_true",
+                        help="List models via POST /rest/models (HTTP backend)")
+    parser.add_argument("--list", action="store_true", dest="list_convs",
+                        help="List conversations via GET /rest/app-chat/conversations")
+    parser.add_argument("--rate-limits", action="store_true",
+                        help="Show rate limits via POST /rest/rate-limits")
+    parser.add_argument("--doctor", action="store_true",
+                        help="Check session + backend reachability, classify auth state")
+    parser.add_argument("--import-cookies", metavar="FILE",
+                        help="Import a grok.com cookie jar (Netscape/JSON/Cookie header) you exported yourself")
     parser.add_argument("-c", "--conv", help="Conversation state file for multi-turn")
     parser.add_argument("--new", action="store_true", help="Start fresh conversation")
     parser.add_argument("-o", "--output", help="Write response to FILE (stdout gets JSON pointer)")
@@ -520,6 +790,39 @@ def main():
         print(json.dumps({"ok": True, "msg": "Login successful"}))
         return
     
+    if args.import_cookies:
+        cookies = parse_cookie_jar(Path(args.import_cookies).read_text())
+        if not cookies.get("sso"):
+            fail("no-auth", "No grok.com sso cookie in that jar.")
+        save_auth_cookies(cookies)
+        print(json.dumps({"ok": True, "msg": f"Imported {len(cookies)} cookies (names only): "
+                          + ",".join(sorted(cookies))}))
+        return
+
+    if args.doctor or args.models or args.list_convs or args.rate_limits:
+        client = GrokHTTP()
+        try:
+            if args.doctor:
+                out = {"ok": True, "has_sso": bool(client.cookies.get("sso")),
+                       "session": client.session_status()}
+                try:
+                    m = client.models()
+                    out["models_ok"] = True
+                    out["defaultFreeModel"] = m.get("defaultFreeModel")
+                except GrokHTTPError as e:
+                    out["models_ok"] = False
+                    out["models_err"] = e.code
+                print(json.dumps(out, ensure_ascii=False))
+            elif args.models:
+                print(json.dumps(client.models(), ensure_ascii=False))
+            elif args.list_convs:
+                print(json.dumps(client.list_conversations(), ensure_ascii=False))
+            else:
+                print(json.dumps(client.rate_limits(args.model), ensure_ascii=False))
+        except GrokHTTPError as e:
+            fail(e.code, e.msg)
+        return
+
     if args.save_auth:
         cookies = extract_firefox_cookies()
         if cookies:
@@ -536,7 +839,8 @@ def main():
         sys.exit(1)
     
     try:
-        response_text, elapsed = grok_chat(
+        chat_fn = grok_chat_http if (args.http or args.backend == "http") else grok_chat
+        response_text, elapsed = chat_fn(
             args.prompt, model=args.model,
             conv_file=args.conv, fresh=args.new,
         )
