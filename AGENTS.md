@@ -11,6 +11,7 @@ A Playwright-based CLI for [Grok](https://grok.com) (xAI) that uses browser cook
 ```
 grok.py                   # Single-file CLI (~870 lines)
   ├── GrokHTTP / collect_stream()  # /rest/ HTTP backend + NDJSON parser
+  ├── run_catalog_command()  # actions/call/call-path/app dispatcher over catalog.json (284 web ops, 274 unmapped paths, 237 app gRPC methods); destructive ops need --yes
   ├── parse_cookie_jar()    # Netscape/JSON/Cookie-header import
   ├── find_firefox_profiles()   # Cross-platform Firefox profile discovery
   ├── extract_firefox_cookies() # SQLite cookie extraction

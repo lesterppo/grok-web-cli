@@ -31,6 +31,14 @@ python grok.py --list          # GET /rest/app-chat/conversations
 python grok.py --rate-limits   # POST /rest/rate-limits
 python grok.py --doctor        # session + backend classification
 
+# Full action catalog (284 web operations + app gRPC map)
+python grok.py actions --search conversation
+python grok.py call chatListConversations --query pageSize=5
+python grok.py call chatGetConversation --param conversationId=<id>
+python grok.py call-path POST /rest/media/canvas/list --body '{}'
+python grok.py app --search Chat/     # Android app gRPC surface (237 methods)
+python grok.py whoami | settings | automations | workspaces | voices
+
 # Agent-native token-efficient output (JSON pointer, ~50 tokens)
 python grok.py -o /tmp/out.md "What is the meaning of life?"
 # → {"ok":true,"f":"/tmp/out.md","s":450,"b":2,"m":"fast","t":2.2}

@@ -1,0 +1,3832 @@
+{
+ "generated": "2026-12-23",
+ "web": {
+  "source": "grok.com JS bundles, generated REST client + fetch wrappers (164+18 chunks)",
+  "operations": [
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/api/clear-team-cookie",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/api/connectors/list-connector-scope-groups",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/api/experimentation/config",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/api/hightouch/signed-up",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/api/update-team-cookie",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/api/verify-turnstile",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": "chatGetConversationAdmin",
+    "method": "GET",
+    "path": "/rest/a/c/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "settingsAddMobileDeviceNotificationToken",
+    "method": "POST",
+    "path": "/rest/add-mobile-device-notification-token",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "token",
+     "deviceType"
+    ]
+   },
+   {
+    "operation": "chatListUserAppBuilderConversations",
+    "method": "GET",
+    "path": "/rest/app-chat/app-builder-conversations",
+    "path_params": [],
+    "query_params": [
+     "orderBy",
+     "pageSize",
+     "pageToken"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetAppDeployment",
+    "method": "GET",
+    "path": "/rest/app-chat/app-deployments",
+    "path_params": [],
+    "query_params": [
+     "deploymentId",
+     "latestByConversationId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetBotChatAttachment",
+    "method": "GET",
+    "path": "/rest/app-chat/bot-chat-attachment",
+    "path_params": [],
+    "query_params": [
+     "uploadId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatChooseSBSResponse",
+    "method": "POST",
+    "path": "/rest/app-chat/choose_sbs_response",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "conversationId",
+     "responseId"
+    ]
+   },
+   {
+    "operation": "chatGetConversationStarters",
+    "method": "GET",
+    "path": "/rest/app-chat/conversation-starters",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatSoftDeleteAllConversations",
+    "method": "DELETE",
+    "path": "/rest/app-chat/conversations",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatListConversations",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations",
+    "path_params": [],
+    "query_params": [
+     "enableNsfw",
+     "excludeProjects",
+     "filterIsStarred",
+     "forceElastic",
+     "includeComputer",
+     "isKidsMode",
+     "kind",
+     "pageSize",
+     "pageToken",
+     "searchQuery",
+     "workspaceId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatCreateConversation",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "systemPromptName",
+     "temporary",
+     "addResponseRequest",
+     "workspaceIds",
+     "taskResultId",
+     "templateId",
+     "kind"
+    ]
+   },
+   {
+    "operation": "chatGetConversations",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations-many",
+    "path_params": [],
+    "query_params": [
+     "conversationIds",
+     "includeTaskResult",
+     "includeWorkspaces"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatListSoftDeletedConversations",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/deleted",
+    "path_params": [],
+    "query_params": [
+     "pageSize",
+     "pageToken",
+     "workspaceId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetConversationExists",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/exists/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatCreateConversationFromAiOverview",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/from-ai-overview",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "overviewId",
+     "query",
+     "language",
+     "deferred",
+     "firstUserMessage"
+    ]
+   },
+   {
+    "operation": "chatStopInflightResponse",
+    "method": "DELETE",
+    "path": "/rest/app-chat/conversations/inflight-response/{responseId}",
+    "path_params": [
+     "responseId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatCreateConversationAndRespond",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "systemPromptName",
+     "temporary",
+     "modelName",
+     "message",
+     "fileAttachments",
+     "imageAttachments",
+     "disableSearch",
+     "enableImageGeneration",
+     "returnImageBytes",
+     "returnRawGrokInXaiRequest",
+     "enableImageStreaming",
+     "imageGenerationCount",
+     "forceConcise",
+     "toolOverrides",
+     "enableSideBySide",
+     "sendFinalMetadata",
+     "customInstructions",
+     "customPersonality",
+     "deepsearchPreset",
+     "imageEditUri",
+     "isReasoning",
+     "webpageUrls",
+     "imageEditUris",
+     "workspaceIds",
+     "disableTextFollowUps",
+     "disableArtifact",
+     "responseMetadata",
+     "disableArtifactDiff",
+     "doForceTriggerArtifact",
+     "isFromGrokFiles",
+     "selectedFileTextContent",
+     "selectedFileTextContentStartPosition",
+     "selectedFileTextContentEndPosition",
+     "disableMemory",
+     "forceSideBySide",
+     "modelsUserCanUse",
+     "modelMode",
+     "skipResponseCache",
+     "isAsyncChat",
+     "enableNsfw",
+     "isKidsMode",
+     "supportedFastTools",
+     "isRegenRequest",
+     "templateId",
+     "disableSelfHarmShortCircuit",
+     "collectionIds",
+     "connectorIds",
+     "connectors",
+     "disabledConnectorIds",
+     "deviceEnvInfo",
+     "modelOverrideKey",
+     "browserGeoLocation",
+     "disablePersonalization",
+     "modeId",
+     "enabledSkills",
+     "imagineCanvasContext",
+     "linkQuery",
+     "mediaGenInput",
+     "kind",
+     "enableWatermark"
+    ]
+   },
+   {
+    "operation": "chatReconnectResponseV2",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/reconnect-response-v2/{responseId}",
+    "path_params": [
+     "responseId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatReconnectResponse",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/reconnect-response/{responseId}",
+    "path_params": [
+     "responseId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatRestoreSoftDeletedConversation",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/restore",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "conversationId"
+    ]
+   },
+   {
+    "operation": "chatSoftDeleteConversation",
+    "method": "DELETE",
+    "path": "/rest/app-chat/conversations/soft/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatDeleteConversation",
+    "method": "DELETE",
+    "path": "/rest/app-chat/conversations/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "deleteMedia"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetConversation",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "includeTaskResult",
+     "includeWorkspaces",
+     "rid"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatUpdateConversation",
+    "method": "PUT",
+    "path": "/rest/app-chat/conversations/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "title",
+     "starred",
+     "botAgentId"
+    ]
+   },
+   {
+    "operation": "chatAskToShareConversation",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/ask-to-share",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "chatContinueProjectConversation",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/continue-project",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "leafResponseId"
+    ]
+   },
+   {
+    "operation": "chatDeployApp",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/deploy-app",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "projectDir",
+     "projectName",
+     "idempotencyKey",
+     "allowForking",
+     "accessVisibility",
+     "shareUserIds",
+     "shareEmails",
+     "shareTeamIds",
+     "shareOrganizationIds"
+    ]
+   },
+   {
+    "operation": "chatDownloadAppWorkspace",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/download-workspace",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "path"
+    ]
+   },
+   {
+    "operation": "chatExportAppToGithub",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/export-github",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "repoFullName",
+     "private",
+     "branch",
+     "commitMessage"
+    ]
+   },
+   {
+    "operation": "chatLoadResponses",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/load-responses",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "responseIds"
+    ]
+   },
+   {
+    "operation": "chatAddModelResponse",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/model-responses",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "message",
+     "partial",
+     "parentResponseId",
+     "webSearchResults",
+     "xpostIds",
+     "cardAttachmentsJson",
+     "thinkingTrace",
+     "steps",
+     "bannerMessage",
+     "disclaimer"
+    ]
+   },
+   {
+    "operation": "chatListResponseNodes",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/{conversationId}/response-node",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "includeThreads"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatListResponses",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/{conversationId}/responses",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "conversationKind",
+     "enableNsfw",
+     "includeThreads",
+     "isKidsMode"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatAddResponse",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/responses",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatShareConversation",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/share",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "responseId",
+     "teamMembersToShare",
+     "shareWithTeamMembers",
+     "sharePublicly",
+     "allowIndexing",
+     "targetTeamIds",
+     "shareWithOrg",
+     "shareWorkspace"
+    ]
+   },
+   {
+    "operation": "chatGetConversationSharing",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations/{conversationId}/sharing",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "responseId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatStopConversationInflightResponses",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/stop-inflight-responses",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGenerateTitle",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/title",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "leafResponseId"
+    ]
+   },
+   {
+    "operation": "chatAddUserResponse",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/user-responses",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "message",
+     "parentResponseId"
+    ]
+   },
+   {
+    "operation": "chatWarmConversationSandbox",
+    "method": "POST",
+    "path": "/rest/app-chat/conversations/{conversationId}/warm-sandbox",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "chatGetConversationV2",
+    "method": "GET",
+    "path": "/rest/app-chat/conversations_v2/{conversationId}",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "includeTaskResult",
+     "includeWorkspaces",
+     "rid"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatFetchSuggestions",
+    "method": "POST",
+    "path": "/rest/app-chat/fetch-suggestions",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "query",
+     "count",
+     "includeAnswers",
+     "conversation",
+     "conversationHistory"
+    ]
+   },
+   {
+    "operation": "chatGetFileMetadata",
+    "method": "POST",
+    "path": "/rest/app-chat/file-metadata/{fileMetadataId}",
+    "path_params": [
+     "fileMetadataId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGoogleDriveFilesList",
+    "method": "GET",
+    "path": "/rest/app-chat/google-drive/files",
+    "path_params": [],
+    "query_params": [
+     "query"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGoogleDriveReadFile",
+    "method": "GET",
+    "path": "/rest/app-chat/google-drive/files/{id}",
+    "path_params": [
+     "id"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatListImageGenerations",
+    "method": "GET",
+    "path": "/rest/app-chat/image-generations",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetImportedMemory",
+    "method": "GET",
+    "path": "/rest/app-chat/import-memory",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatImportMemory",
+    "method": "POST",
+    "path": "/rest/app-chat/import-memory",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "content"
+    ]
+   },
+   {
+    "operation": "chatGetImportedMemoryStatus",
+    "method": "GET",
+    "path": "/rest/app-chat/import-memory/status",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatSoftDeleteAllMemoriesV2",
+    "method": "DELETE",
+    "path": "/rest/app-chat/memories_v2/soft/{companionId}",
+    "path_params": [
+     "companionId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatDeleteAllMemoriesV2",
+    "method": "DELETE",
+    "path": "/rest/app-chat/memories_v2/{companionId}",
+    "path_params": [
+     "companionId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatFetchMemoriesV2",
+    "method": "GET",
+    "path": "/rest/app-chat/memories_v2/{companionId}",
+    "path_params": [
+     "companionId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatDeleteMemory",
+    "method": "DELETE",
+    "path": "/rest/app-chat/memory",
+    "path_params": [],
+    "query_params": [
+     "conversationIds"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetMemory",
+    "method": "POST",
+    "path": "/rest/app-chat/memory",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "conversationIds"
+    ]
+   },
+   {
+    "operation": "chatSoftDeleteSingleMemoryV2",
+    "method": "DELETE",
+    "path": "/rest/app-chat/memory_v2/soft/{id}",
+    "path_params": [
+     "id"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatDeleteSingleMemoryV2",
+    "method": "DELETE",
+    "path": "/rest/app-chat/memory_v2/{id}",
+    "path_params": [
+     "id"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatMigrateConversations",
+    "method": "POST",
+    "path": "/rest/app-chat/migrate-conversations",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "conversations"
+    ]
+   },
+   {
+    "operation": "chatMigrateFile",
+    "method": "POST",
+    "path": "/rest/app-chat/migrate-file",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "fileName",
+     "fileMimeType",
+     "content",
+     "isModelGenerated"
+    ]
+   },
+   {
+    "operation": "chatMigrateMemory",
+    "method": "POST",
+    "path": "/rest/app-chat/migrate-memory",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "memoryKeyMappings"
+    ]
+   },
+   {
+    "operation": "chatMigrateResponses",
+    "method": "POST",
+    "path": "/rest/app-chat/migrate-responses",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "responses"
+    ]
+   },
+   {
+    "operation": "chatRecordOnboardingEvent",
+    "method": "POST",
+    "path": "/rest/app-chat/onboarding-events",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "conversationId",
+     "started",
+     "cardAnswered",
+     "messageSent",
+     "connectorConnected",
+     "botCreated"
+    ]
+   },
+   {
+    "operation": "chatGetQuickAnswer",
+    "method": "POST",
+    "path": "/rest/app-chat/quick-answer",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "query"
+    ]
+   },
+   {
+    "operation": "chatReadResponseAudioFile",
+    "method": "GET",
+    "path": "/rest/app-chat/read-response-audio/{responseId}",
+    "path_params": [
+     "responseId"
+    ],
+    "query_params": [
+     "outputFormat",
+     "voiceId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatReadResponse",
+    "method": "GET",
+    "path": "/rest/app-chat/read-response/{responseId}",
+    "path_params": [
+     "responseId"
+    ],
+    "query_params": [
+     "outputFormat",
+     "voiceId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatRunCode",
+    "method": "POST",
+    "path": "/rest/app-chat/run-code",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "language",
+     "code"
+    ]
+   },
+   {
+    "operation": "chatGetShareWorkspacePreviewSession",
+    "method": "POST",
+    "path": "/rest/app-chat/share-links/{shareLinkId}/workspace-preview-session",
+    "path_params": [
+     "shareLinkId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "chatListShareLinks",
+    "method": "GET",
+    "path": "/rest/app-chat/share_links",
+    "path_params": [],
+    "query_params": [
+     "conversationId",
+     "orderBy",
+     "pageSize",
+     "pageToken",
+     "responseId",
+     "sharedWithMe",
+     "workspaceId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatListShareLinkSummaries",
+    "method": "GET",
+    "path": "/rest/app-chat/share_links/summaries",
+    "path_params": [],
+    "query_params": [
+     "conversationId",
+     "orderBy",
+     "pageSize",
+     "pageToken",
+     "responseId",
+     "sharedWithMe",
+     "workspaceId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatDeleteShareLink",
+    "method": "DELETE",
+    "path": "/rest/app-chat/share_links/{shareLinkId}",
+    "path_params": [
+     "shareLinkId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetShareLinkAndIncrementViewCount",
+    "method": "GET",
+    "path": "/rest/app-chat/share_links/{shareLinkId}",
+    "path_params": [
+     "shareLinkId"
+    ],
+    "query_params": [
+     "useChunk"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatCloneConversation",
+    "method": "POST",
+    "path": "/rest/app-chat/share_links/{shareLinkId}/clone",
+    "path_params": [
+     "shareLinkId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "filesOnly"
+    ]
+   },
+   {
+    "operation": "chatCloneConversationSandbox",
+    "method": "POST",
+    "path": "/rest/app-chat/share_links/{shareLinkId}/clone-sandbox",
+    "path_params": [
+     "shareLinkId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "projectId"
+    ]
+   },
+   {
+    "operation": "chatGetShareLinkSubAgent",
+    "method": "GET",
+    "path": "/rest/app-chat/share_links/{shareLinkId}/subagents/{subagentConversationId}",
+    "path_params": [
+     "shareLinkId",
+     "subagentConversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetShareLink",
+    "method": "GET",
+    "path": "/rest/app-chat/share_links_data/{shareLinkId}",
+    "path_params": [
+     "shareLinkId"
+    ],
+    "query_params": [
+     "useChunk"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetSuggestions",
+    "method": "GET",
+    "path": "/rest/app-chat/suggestions",
+    "path_params": [],
+    "query_params": [
+     "count",
+     "includeAnswers",
+     "query"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatStartTemplateChat",
+    "method": "POST",
+    "path": "/rest/app-chat/template-chat",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "template",
+     "requested",
+     "locale"
+    ]
+   },
+   {
+    "operation": "chatGetTemplatePrompt",
+    "method": "GET",
+    "path": "/rest/app-chat/template-prompt",
+    "path_params": [],
+    "query_params": [
+     "locale",
+     "requested",
+     "template"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatTextToSpeech",
+    "method": "POST",
+    "path": "/rest/app-chat/text-to-speech",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "text",
+     "voiceId",
+     "language",
+     "codec",
+     "sampleRate",
+     "bitRate",
+     "optimizeStreamingLatency",
+     "textNormalization",
+     "speed"
+    ]
+   },
+   {
+    "operation": "chatAddToolResponse",
+    "method": "POST",
+    "path": "/rest/app-chat/tool-responses",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "responseId",
+     "toolResponse"
+    ]
+   },
+   {
+    "operation": "chatListTtsVoices",
+    "method": "GET",
+    "path": "/rest/app-chat/tts-voices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatUploadFile",
+    "method": "POST",
+    "path": "/rest/app-chat/upload-file",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "fileName",
+     "fileMimeType",
+     "content",
+     "makePublic",
+     "fileSource",
+     "thirdPartyFileId",
+     "workspaceId"
+    ]
+   },
+   {
+    "operation": "chatUploadFileAbort",
+    "method": "POST",
+    "path": "/rest/app-chat/upload-file-v2/abort",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "uploadId"
+    ]
+   },
+   {
+    "operation": "chatUploadFileComplete",
+    "method": "POST",
+    "path": "/rest/app-chat/upload-file-v2/complete",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "presigned",
+     "directUpload"
+    ]
+   },
+   {
+    "operation": "chatImportGif",
+    "method": "POST",
+    "path": "/rest/app-chat/upload-file-v2/import-gif",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "provider",
+     "gifId"
+    ]
+   },
+   {
+    "operation": "chatUploadFileInit",
+    "method": "POST",
+    "path": "/rest/app-chat/upload-file-v2/init",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "fileName",
+     "fileMimeType",
+     "fileSource",
+     "thirdPartyFileId",
+     "sizeBytes",
+     "resumableSupported",
+     "multipartSupported"
+    ]
+   },
+   {
+    "operation": "chatUploadFilePatch",
+    "method": "PATCH",
+    "path": "/rest/app-chat/upload-file-v2/patch",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "uploadId",
+     "completedParts"
+    ]
+   },
+   {
+    "operation": "chatUploadFileStatus",
+    "method": "GET",
+    "path": "/rest/app-chat/upload-file-v2/status",
+    "path_params": [],
+    "query_params": [
+     "uploadId"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": "chatDeleteUserMemoryBlurb",
+    "method": "DELETE",
+    "path": "/rest/app-chat/user-memory-blurb",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetUserMemoryBlurb",
+    "method": "GET",
+    "path": "/rest/app-chat/user-memory-blurb",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatUpdateUserMemoryBlurb",
+    "method": "PUT",
+    "path": "/rest/app-chat/user-memory-blurb",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "memoryContent"
+    ]
+   },
+   {
+    "operation": "chatGetResponseToolResults",
+    "method": "GET",
+    "path": "/rest/app-chat/v2/conversations/{conversationId}/responses/{responseId}/tool-results",
+    "path_params": [
+     "conversationId",
+     "responseId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatPostVoiceChatRecording",
+    "method": "POST",
+    "path": "/rest/app-chat/voice/post-recording",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "contentBytes",
+     "mimeType",
+     "conversationId",
+     "responseId",
+     "sessionMetadata",
+     "alignmentInfo"
+    ]
+   },
+   {
+    "operation": "chatShareVoiceChat",
+    "method": "POST",
+    "path": "/rest/app-chat/voice/share",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "videoBytes",
+     "text"
+    ]
+   },
+   {
+    "operation": "assetRepositoryListSharedAssets",
+    "method": "GET",
+    "path": "/rest/asset-shares",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryListAssetMetadata",
+    "method": "GET",
+    "path": "/rest/assets",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryCreateAsset",
+    "method": "POST",
+    "path": "/rest/assets",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "mimeType",
+     "content",
+     "makePublic",
+     "fileSource",
+     "thirdPartyFileId",
+     "thirdPartyFileMimeType",
+     "assetId",
+     "rootAssetId",
+     "currentConversationId",
+     "sourceConversationId",
+     "assetDiff",
+     "isModelGenerated",
+     "responseId",
+     "updateTime",
+     "shouldGenerateName",
+     "width",
+     "height",
+     "summary",
+     "auxKeys",
+     "moderationMediaUrl",
+     "presignedAccessUrl"
+    ]
+   },
+   {
+    "operation": "assetRepositorySoftDeleteAssetMetadata",
+    "method": "DELETE",
+    "path": "/rest/assets-metadata/{assetId}",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryCloneAssets",
+    "method": "POST",
+    "path": "/rest/assets/clone-batch",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "assetIds",
+     "createConversation",
+     "ownerUserId"
+    ]
+   },
+   {
+    "operation": "assetRepositoryGetStorageUsageInfo",
+    "method": "GET",
+    "path": "/rest/assets/storage-usage",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryDeleteAsset",
+    "method": "DELETE",
+    "path": "/rest/assets/{assetId}",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryGetAssetMetadata",
+    "method": "GET",
+    "path": "/rest/assets/{assetId}",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryUpdateAsset",
+    "method": "PUT",
+    "path": "/rest/assets/{assetId}",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "makeNewVersion",
+     "name",
+     "content"
+    ]
+   },
+   {
+    "operation": "assetRepositoryAskToShareAsset",
+    "method": "POST",
+    "path": "/rest/assets/{assetId}/ask-to-share",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "assetRepositoryCloneAsset",
+    "method": "POST",
+    "path": "/rest/assets/{assetId}/clone",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "createConversation",
+     "ownerUserId"
+    ]
+   },
+   {
+    "operation": "assetRepositoryResetAssetConversation",
+    "method": "PUT",
+    "path": "/rest/assets/{assetId}/reset-conversation",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "assetRepositoryRestoreAssetVersion",
+    "method": "POST",
+    "path": "/rest/assets/{assetId}/restore",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryShareAsset",
+    "method": "POST",
+    "path": "/rest/assets/{assetId}/share",
+    "path_params": [
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryGetLatestAssetMetadataVersion",
+    "method": "GET",
+    "path": "/rest/assets/{rootAssetId}/latest",
+    "path_params": [
+     "rootAssetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "assetRepositoryListAllAssetVersions",
+    "method": "GET",
+    "path": "/rest/assets/{rootAssetId}/versions",
+    "path_params": [
+     "rootAssetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "automationsServiceListAutomations",
+    "method": "GET",
+    "path": "/rest/automations",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "automationsServiceCreateAutomation",
+    "method": "POST",
+    "path": "/rest/automations",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "content",
+     "triggers",
+     "schedules"
+    ]
+   },
+   {
+    "operation": "automationsServiceListTriggerCatalog",
+    "method": "GET",
+    "path": "/rest/automations/catalog",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "automationsServiceListTriggerResources",
+    "method": "POST",
+    "path": "/rest/automations/trigger-resources",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "provider",
+     "resourceType",
+     "pageToken",
+     "forceRefresh",
+     "query",
+     "repoIds"
+    ]
+   },
+   {
+    "operation": "automationsServiceRotateAutomationWebhookSecret",
+    "method": "POST",
+    "path": "/rest/automations/webhook/rotate-secret",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "taskId",
+     "triggerId",
+     "previousSecretTtlSeconds"
+    ]
+   },
+   {
+    "operation": "automationsServiceDeleteAutomation",
+    "method": "DELETE",
+    "path": "/rest/automations/{taskId}",
+    "path_params": [
+     "taskId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "automationsServiceGetAutomation",
+    "method": "GET",
+    "path": "/rest/automations/{taskId}",
+    "path_params": [
+     "taskId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "automationsServiceUpdateAutomation",
+    "method": "PUT",
+    "path": "/rest/automations/{taskId}",
+    "path_params": [
+     "taskId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "content",
+     "triggers",
+     "schedules"
+    ]
+   },
+   {
+    "operation": "automationsServicePauseAutomation",
+    "method": "PATCH",
+    "path": "/rest/automations/{taskId}/enabled",
+    "path_params": [
+     "taskId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "isEnabled"
+    ]
+   },
+   {
+    "operation": "automationsServiceRunAutomationNow",
+    "method": "POST",
+    "path": "/rest/automations/{taskId}/run",
+    "path_params": [
+     "taskId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "automationsServiceGetAutomationRuns",
+    "method": "GET",
+    "path": "/rest/automations/{taskId}/runs",
+    "path_params": [
+     "taskId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "chatGetConversationChatAttachment",
+    "method": "GET",
+    "path": "/rest/conversations/{conversationId}/chat-attachments",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [
+     "filename"
+    ],
+    "body_fields": null
+   },
+   {
+    "operation": null,
+    "method": "POST",
+    "path": "/rest/grok-business/add-user",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": null,
+    "method": "GET",
+    "path": "/rest/grok-business/manageable-admin-teams",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": "grokForTeamsBlockedUrlsDeleteBlockedUrls",
+    "method": "DELETE",
+    "path": "/rest/grok-for-teams/blocked-urls",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsBlockedUrlsGetBlockedUrlsInfo",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/blocked-urls",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsBlockedUrlsCommitBlockedUrlsUpload",
+    "method": "POST",
+    "path": "/rest/grok-for-teams/blocked-urls/commit",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsBlockedUrlsGetBlockedUrlsUploadUrl",
+    "method": "POST",
+    "path": "/rest/grok-for-teams/blocked-urls/upload-url",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsListTeamCollections",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/collections",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsCreateTeamCollection",
+    "method": "POST",
+    "path": "/rest/grok-for-teams/collections",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsUpdateTeamCollection",
+    "method": "PUT",
+    "path": "/rest/grok-for-teams/collections/{collectionId}",
+    "path_params": [
+     "collectionId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsListTeamCollectionDocuments",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/collections/{collectionId}/documents",
+    "path_params": [
+     "collectionId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsRemoveTeamDocument",
+    "method": "DELETE",
+    "path": "/rest/grok-for-teams/collections/{collectionId}/documents/{fileId}",
+    "path_params": [
+     "collectionId",
+     "fileId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsDeleteTeamCollection",
+    "method": "DELETE",
+    "path": "/rest/grok-for-teams/collections/{collection_id}",
+    "path_params": [
+     "collection_id"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsUploadTeamDocument",
+    "method": "POST",
+    "path": "/rest/grok-for-teams/collections/{collection_id}/documents",
+    "path_params": [
+     "collection_id"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsGetTeamCollectionMetadata",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/collections/{collection_id}/metadata",
+    "path_params": [
+     "collection_id"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsListTeamEmbeddingModels",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/embedding-models",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsMigratePersonalToTeam",
+    "method": "POST",
+    "path": "/rest/grok-for-teams/migrate-personal",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsListTeamMembersForManagement",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/team-members",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsGetTeamPublicSettings",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/team-public-settings",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsGetTeamSettings",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/team-settings",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsUpdateTeamSettings",
+    "method": "PUT",
+    "path": "/rest/grok-for-teams/team-settings",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "grokForTeamsGetTeamStats",
+    "method": "GET",
+    "path": "/rest/grok-for-teams/team-stats",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "settingsUserIssueReport",
+    "method": "POST",
+    "path": "/rest/issue-report",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "reportJSONString",
+     "reportWithDumpJSONString",
+     "report",
+     "feedbackType",
+     "attachments",
+     "wantsResponse"
+    ]
+   },
+   {
+    "operation": "modelsGetModels",
+    "method": "POST",
+    "path": "/rest/models",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "locale"
+    ]
+   },
+   {
+    "operation": "modelsGetModelsImagineOverrides",
+    "method": "POST",
+    "path": "/rest/models/imagine/overrides",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "modelsListModes",
+    "method": "POST",
+    "path": "/rest/modes",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "locale"
+    ]
+   },
+   {
+    "operation": "notificationsUpdateAccessRequestStatus",
+    "method": "POST",
+    "path": "/rest/notifications/access-requests/{notificationId}/status",
+    "path_params": [
+     "notificationId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "status"
+    ]
+   },
+   {
+    "operation": "notificationsListNotifications",
+    "method": "GET",
+    "path": "/rest/notifications/list",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "notificationsMarkNotificationsRead",
+    "method": "POST",
+    "path": "/rest/notifications/mark-read",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "notificationIds"
+    ]
+   },
+   {
+    "operation": "notificationsUpdateConversationAccessRequestStatus",
+    "method": "POST",
+    "path": "/rest/notifications/update-access-request-status",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "notificationId",
+     "status"
+    ]
+   },
+   {
+    "operation": "subscriptionsGetPlanProfile",
+    "method": "GET",
+    "path": "/rest/plan/profile",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "subscriptionsGetPlanSurfaces",
+    "method": "GET",
+    "path": "/rest/plan/surfaces",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "subscriptionsGetProductsInfo",
+    "method": "GET",
+    "path": "/rest/products",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "rateLimitsGetRateLimits",
+    "method": "POST",
+    "path": "/rest/rate-limits",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "requestKind",
+     "modelName"
+    ]
+   },
+   {
+    "operation": "settingsSendReportEmailCode",
+    "method": "POST",
+    "path": "/rest/report-email-code",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "email",
+     "castleRequestToken"
+    ]
+   },
+   {
+    "operation": "sharingServiceListMyOrgTeams",
+    "method": "GET",
+    "path": "/rest/sharing/my-org-teams",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "sharingServiceSearchShareTargets",
+    "method": "GET",
+    "path": "/rest/sharing/search",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsGetShareLinkPreview",
+    "method": "GET",
+    "path": "/rest/skill-link/{token}",
+    "path_params": [
+     "token"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsInstallFromLink",
+    "method": "POST",
+    "path": "/rest/skill-link/{token}/install",
+    "path_params": [
+     "token"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "targetName"
+    ]
+   },
+   {
+    "operation": "skillsListSkills",
+    "method": "POST",
+    "path": "/rest/skills",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "locale"
+    ]
+   },
+   {
+    "operation": "subscriptionsGetSubscriptions",
+    "method": "GET",
+    "path": "/rest/subscriptions",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "subscriptionsReportApplePurchase",
+    "method": "POST",
+    "path": "/rest/subscriptions/apple/report-purchase",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "transactionId",
+     "originalTransactionId"
+    ]
+   },
+   {
+    "operation": "subscriptionsCreateBillingPortalSession",
+    "method": "POST",
+    "path": "/rest/subscriptions/billing-portal",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "configuration",
+     "flowData",
+     "returnUrl",
+     "metadata"
+    ]
+   },
+   {
+    "operation": "subscriptionsCreateUpdateSubscriptionBillingPortalSession",
+    "method": "POST",
+    "path": "/rest/subscriptions/billing-portal/update",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "subscriptionId",
+     "newPriceId",
+     "returnUrl",
+     "campaignId",
+     "userActivity",
+     "metadata"
+    ]
+   },
+   {
+    "operation": "subscriptionsCreateBraintreeClientToken",
+    "method": "POST",
+    "path": "/rest/subscriptions/braintree-client-token/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "subscriptionsCreateStripeCustomer",
+    "method": "POST",
+    "path": "/rest/subscriptions/customer/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "billingInfo"
+    ]
+   },
+   {
+    "operation": "subscriptionsListSubscriptionInvoices",
+    "method": "GET",
+    "path": "/rest/subscriptions/invoices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "subscriptionsListSubscriptionPaymentMethods",
+    "method": "GET",
+    "path": "/rest/subscriptions/payment-methods",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "subscriptionsCreatePaypalBillingAgreement",
+    "method": "POST",
+    "path": "/rest/subscriptions/paypal-billing-agreement/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "planId",
+     "campaignId"
+    ]
+   },
+   {
+    "operation": "subscriptionsSubscribeViaBraintree",
+    "method": "POST",
+    "path": "/rest/subscriptions/subscribe-via-braintree/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "nonce",
+     "planId",
+     "campaignId",
+     "userActivity"
+    ]
+   },
+   {
+    "operation": "subscriptionsSubscribeViaPaypal",
+    "method": "POST",
+    "path": "/rest/subscriptions/subscribe-via-paypal/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "planId"
+    ]
+   },
+   {
+    "operation": "subscriptionsSubscribeViaStripe",
+    "method": "POST",
+    "path": "/rest/subscriptions/subscribe/new",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "embedded",
+     "stripeHosted",
+     "priceId",
+     "ignoreExistingActiveSubscriptions",
+     "discountId",
+     "subscriptionType",
+     "xPremDiscountCodeMonth",
+     "xPremDiscountCodeYear",
+     "eduDiscountCodeMonth",
+     "eduDiscountCodeYear",
+     "allowedPaymentMethodTypes",
+     "requestedTier",
+     "campaignId",
+     "userActivity",
+     "appsflyerId",
+     "metadata"
+    ]
+   },
+   {
+    "operation": "subscriptionsGetSubscriptionUpdateDetail",
+    "method": "GET",
+    "path": "/rest/subscriptions/subscription/detail",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "subscriptionsUpdateSubscription",
+    "method": "POST",
+    "path": "/rest/subscriptions/subscription/update",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "provider",
+     "campaignId",
+     "userActivity"
+    ]
+   },
+   {
+    "operation": "subscriptionsUpdateSubscriptionPreview",
+    "method": "POST",
+    "path": "/rest/subscriptions/subscription/update-preview",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "provider",
+     "campaignId",
+     "userActivity"
+    ]
+   },
+   {
+    "operation": "subscriptionsSyncSubscriptions",
+    "method": "POST",
+    "path": "/rest/subscriptions/sync",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "hard"
+    ]
+   },
+   {
+    "operation": "suggestionServiceGetUserProfile",
+    "method": "GET",
+    "path": "/rest/suggestions/profile",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "suggestionServiceStreamSuggestions",
+    "method": "POST",
+    "path": "/rest/suggestions/stream",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "query",
+     "acceptedTypes",
+     "conversation",
+     "conversationHistory",
+     "userProfile"
+    ]
+   },
+   {
+    "operation": "systemPromptRepositoryCreateSystemPrompt",
+    "method": "POST",
+    "path": "/rest/system-prompt/create",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "content"
+    ]
+   },
+   {
+    "operation": "systemPromptRepositoryListSystemPrompts",
+    "method": "POST",
+    "path": "/rest/system-prompt/list",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "query",
+     "pageSize",
+     "pageToken",
+     "orderBy"
+    ]
+   },
+   {
+    "operation": "systemPromptRepositoryDeleteSystemPrompt",
+    "method": "DELETE",
+    "path": "/rest/system-prompt/{systemPromptId}",
+    "path_params": [
+     "systemPromptId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "systemPromptRepositoryGetSystemPrompt",
+    "method": "GET",
+    "path": "/rest/system-prompt/{systemPromptId}",
+    "path_params": [
+     "systemPromptId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "systemPromptRepositoryUpdateSystemPrompt",
+    "method": "PUT",
+    "path": "/rest/system-prompt/{systemPromptId}",
+    "path_params": [
+     "systemPromptId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "content"
+    ]
+   },
+   {
+    "operation": "subscriptionsGetTeamsWhereUserHasActiveSub",
+    "method": "GET",
+    "path": "/rest/teams-where-user-has-active-sub",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "settingsSubmitTidaReport",
+    "method": "POST",
+    "path": "/rest/tida-report",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "contentBelongsTo",
+     "reporterEmail",
+     "signature",
+     "contentType",
+     "contentLinks",
+     "description",
+     "confirmIncludeContentInUpdates",
+     "confirmPrivateInfoReport",
+     "confirmAccuracyUnderPerjury",
+     "reporterAccountName",
+     "reportedAccountUsername",
+     "conversationId",
+     "responseId",
+     "mediaPostId",
+     "mediaUrl",
+     "reportCategory",
+     "verificationCode",
+     "reportSource"
+    ]
+   },
+   {
+    "operation": "rateLimitsGetFreeUsageGates",
+    "method": "GET",
+    "path": "/rest/usage/free-usage-gates",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "settingsGetUserSettings",
+    "method": "GET",
+    "path": "/rest/user-settings",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "settingsSetUserSettings",
+    "method": "POST",
+    "path": "/rest/user-settings",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "excludeFromTraining",
+     "preferences",
+     "allowXPersonalization",
+     "enableMemory",
+     "allowShareIndexing",
+     "allowCompanionNotifications",
+     "allowAutoShare",
+     "agentCustomizationsDeprecated",
+     "agentCustomizations",
+     "agentLibrary",
+     "allowGrokFinishedNotification",
+     "imagineEnabledConnectors",
+     "audioRefConsent"
+    ]
+   },
+   {
+    "operation": null,
+    "method": "GET",
+    "path": "/rest/user-settings/chat-tag-signals",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null,
+    "inferred": true
+   },
+   {
+    "operation": "userSkillsListUserSkills",
+    "method": "GET",
+    "path": "/rest/user-skills",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsUploadUserSkill",
+    "method": "POST",
+    "path": "/rest/user-skills",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "filename",
+     "content"
+    ]
+   },
+   {
+    "operation": "userSkillsCopySkill",
+    "method": "POST",
+    "path": "/rest/user-skills/copy",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "skillId",
+     "targetName"
+    ]
+   },
+   {
+    "operation": "userSkillsListHiddenSkills",
+    "method": "GET",
+    "path": "/rest/user-skills/hidden",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsSearchUserSkills",
+    "method": "GET",
+    "path": "/rest/user-skills/search",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsListSharedSkills",
+    "method": "GET",
+    "path": "/rest/user-skills/shared",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsSearchSharedSkills",
+    "method": "GET",
+    "path": "/rest/user-skills/shared/search",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsDeleteUserSkill",
+    "method": "DELETE",
+    "path": "/rest/user-skills/{name}",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsGetUserSkill",
+    "method": "GET",
+    "path": "/rest/user-skills/{name}",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsDownloadUserSkill",
+    "method": "GET",
+    "path": "/rest/user-skills/{name}/download",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsSetUserSkillEnabled",
+    "method": "POST",
+    "path": "/rest/user-skills/{name}/enabled",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "enabled"
+    ]
+   },
+   {
+    "operation": "userSkillsReadUserSkillFile",
+    "method": "GET",
+    "path": "/rest/user-skills/{name}/files/{filePath}",
+    "path_params": [
+     "name",
+     "filePath"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsHideSkill",
+    "method": "POST",
+    "path": "/rest/user-skills/{skillId}/hide",
+    "path_params": [
+     "skillId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "userSkillsCreateShareLink",
+    "method": "POST",
+    "path": "/rest/user-skills/{skillId}/link",
+    "path_params": [
+     "skillId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "userSkillsGetSkillPreview",
+    "method": "GET",
+    "path": "/rest/user-skills/{skillId}/preview",
+    "path_params": [
+     "skillId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsShareSkill",
+    "method": "POST",
+    "path": "/rest/user-skills/{skillId}/share",
+    "path_params": [
+     "skillId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "grants"
+    ]
+   },
+   {
+    "operation": "userSkillsListSkillShares",
+    "method": "GET",
+    "path": "/rest/user-skills/{skillId}/shares",
+    "path_params": [
+     "skillId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "userSkillsUnhideSkill",
+    "method": "POST",
+    "path": "/rest/user-skills/{skillId}/unhide",
+    "path_params": [
+     "skillId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "verifiedAgeVerifiedAgePersonaCallback",
+    "method": "POST",
+    "path": "/rest/verified-age/persona/callback",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "contentType",
+     "data",
+     "extensions"
+    ]
+   },
+   {
+    "operation": "verifiedAgeVerifiedAgePersonaStart",
+    "method": "POST",
+    "path": "/rest/verified-age/persona/start",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "redirectUri"
+    ]
+   },
+   {
+    "operation": "verifiedAgeVerifiedAgePersonaStatus",
+    "method": "GET",
+    "path": "/rest/verified-age/persona/status",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "verifiedAgeVerifiedAgeVerifySelfie",
+    "method": "POST",
+    "path": "/rest/verified-age/selfie",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "image"
+    ]
+   },
+   {
+    "operation": "verifiedSkillsListVerifiedSkills",
+    "method": "GET",
+    "path": "/rest/verified-skills",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "verifiedSkillsCreateVerifiedSkill",
+    "method": "POST",
+    "path": "/rest/verified-skills",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "filename",
+     "content"
+    ]
+   },
+   {
+    "operation": "verifiedSkillsPromotePersonalSkillToTeam",
+    "method": "POST",
+    "path": "/rest/verified-skills/promote",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "skillId",
+     "name",
+     "keepPersonal"
+    ]
+   },
+   {
+    "operation": "verifiedSkillsListPublishedVerifiedSkills",
+    "method": "GET",
+    "path": "/rest/verified-skills/published",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "verifiedSkillsSearchVerifiedSkills",
+    "method": "GET",
+    "path": "/rest/verified-skills/search",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "verifiedSkillsDeleteVerifiedSkill",
+    "method": "DELETE",
+    "path": "/rest/verified-skills/{name}",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "verifiedSkillsUpdateVerifiedSkill",
+    "method": "PUT",
+    "path": "/rest/verified-skills/{name}",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "filename",
+     "content"
+    ]
+   },
+   {
+    "operation": "verifiedSkillsListVerifiedSkillGrants",
+    "method": "GET",
+    "path": "/rest/verified-skills/{name}/grants",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "verifiedSkillsPublishVerifiedSkill",
+    "method": "POST",
+    "path": "/rest/verified-skills/{name}/publish",
+    "path_params": [
+     "name"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "grants"
+    ]
+   },
+   {
+    "operation": "voiceListVoicesAdmin",
+    "method": "GET",
+    "path": "/rest/voice/admin/voices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceEditVoiceApproval",
+    "method": "POST",
+    "path": "/rest/voice/admin/voices/{voiceId}/approval",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "approved"
+    ]
+   },
+   {
+    "operation": "voiceAlignAudio",
+    "method": "POST",
+    "path": "/rest/voice/align",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "transcript",
+     "format",
+     "audioB64",
+     "alignmentProvider",
+     "langCode"
+    ]
+   },
+   {
+    "operation": "voiceListGrokCasts",
+    "method": "GET",
+    "path": "/rest/voice/conversations/{conversationId}/grokcasts",
+    "path_params": [
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceCreateGrokCast",
+    "method": "POST",
+    "path": "/rest/voice/grokcasts",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "title",
+     "conversationId",
+     "generationPrompt",
+     "audioAssetId",
+     "alignmentInfo"
+    ]
+   },
+   {
+    "operation": "voiceGetGrokCast",
+    "method": "GET",
+    "path": "/rest/voice/grokcasts/{grokcastId}",
+    "path_params": [
+     "grokcastId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceCreatePassphrase",
+    "method": "POST",
+    "path": "/rest/voice/passphrase",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "languageCode"
+    ]
+   },
+   {
+    "operation": "voiceGetPassphrase",
+    "method": "GET",
+    "path": "/rest/voice/passphrase/{passphraseId}",
+    "path_params": [
+     "passphraseId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceVerifyPassphrase",
+    "method": "POST",
+    "path": "/rest/voice/passphrase/{passphraseId}/verify",
+    "path_params": [
+     "passphraseId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "passphraseAudioB64",
+     "passphraseAudioFormat",
+     "referenceAudioB64",
+     "referenceAudioFormat"
+    ]
+   },
+   {
+    "operation": "voiceListSavedVoices",
+    "method": "GET",
+    "path": "/rest/voice/saved-voices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceSaveVoice",
+    "method": "POST",
+    "path": "/rest/voice/saved-voices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "voiceId",
+     "shareToken"
+    ]
+   },
+   {
+    "operation": "voiceUnsaveVoice",
+    "method": "DELETE",
+    "path": "/rest/voice/saved-voices/{voiceId}",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceSearchVoices",
+    "method": "GET",
+    "path": "/rest/voice/search",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceRevokeShareLink",
+    "method": "DELETE",
+    "path": "/rest/voice/share-link/{shareToken}",
+    "path_params": [
+     "shareToken"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceResolveShareLink",
+    "method": "GET",
+    "path": "/rest/voice/share-link/{shareToken}",
+    "path_params": [
+     "shareToken"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceSpeechToText",
+    "method": "POST",
+    "path": "/rest/voice/speech-to-text",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "audioBase64",
+     "audioFormat",
+     "maxTokens",
+     "enhance",
+     "history",
+     "refinementLevel"
+    ]
+   },
+   {
+    "operation": "voiceListTopVoices",
+    "method": "GET",
+    "path": "/rest/voice/top",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceTranscribe",
+    "method": "POST",
+    "path": "/rest/voice/transcribe",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "audioB64",
+     "format",
+     "prefix",
+     "beamSize",
+     "patience",
+     "batchSize"
+    ]
+   },
+   {
+    "operation": "voiceListVoices",
+    "method": "GET",
+    "path": "/rest/voice/voices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceCreateVoice",
+    "method": "POST",
+    "path": "/rest/voice/voices",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "audioB64",
+     "name",
+     "format",
+     "passphraseId"
+    ]
+   },
+   {
+    "operation": "voiceDeleteVoice",
+    "method": "DELETE",
+    "path": "/rest/voice/voices/{voiceId}",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceGetVoice",
+    "method": "GET",
+    "path": "/rest/voice/voices/{voiceId}",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceUpdateVoicePersonality",
+    "method": "PATCH",
+    "path": "/rest/voice/voices/{voiceId}/personality",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "personalityPresetId",
+     "personalityCustomPrompt"
+    ]
+   },
+   {
+    "operation": "voiceCreateShareLink",
+    "method": "POST",
+    "path": "/rest/voice/voices/{voiceId}/share-link",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "<raw>"
+    ]
+   },
+   {
+    "operation": "voiceListVoiceShareLinks",
+    "method": "GET",
+    "path": "/rest/voice/voices/{voiceId}/share-links",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "voiceUpdateVoiceVisibility",
+    "method": "PATCH",
+    "path": "/rest/voice/voices/{voiceId}/visibility",
+    "path_params": [
+     "voiceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "visibility"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryListWorkspaces",
+    "method": "GET",
+    "path": "/rest/workspaces",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryCreateWorkspace",
+    "method": "POST",
+    "path": "/rest/workspaces",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "icon",
+     "customPersonality",
+     "preferredModel",
+     "conversationStarters",
+     "kind",
+     "computerRoot"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryListSharedWorkspaces",
+    "method": "GET",
+    "path": "/rest/workspaces/shared",
+    "path_params": [],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryDeleteWorkspace",
+    "method": "DELETE",
+    "path": "/rest/workspaces/{workspaceId}",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryGetWorkspace",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryUpdateWorkspace",
+    "method": "PUT",
+    "path": "/rest/workspaces/{workspaceId}",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "icon",
+     "customPersonality",
+     "preferredModel",
+     "conversationStarters",
+     "isPublic"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryAddAsset",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/assets",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "assetId"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryRemoveAsset",
+    "method": "DELETE",
+    "path": "/rest/workspaces/{workspaceId}/assets/{assetId}",
+    "path_params": [
+     "workspaceId",
+     "assetId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryCloneWorkspace",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/clone",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "name",
+     "icon"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryListActiveCollections",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}/collections",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositorySetActiveCollection",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/collections",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "collectionId"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryRemoveActiveCollection",
+    "method": "DELETE",
+    "path": "/rest/workspaces/{workspaceId}/collections/{collectionId}",
+    "path_params": [
+     "workspaceId",
+     "collectionId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositorySetWorkspaceComputerRoot",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/computer-root",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "clear",
+     "provider",
+     "folderId",
+     "folderName",
+     "microsoftDriveId"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryCheckWorkspaceComputerRootAccess",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}/computer-root/access",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryListActiveConnectors",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}/connectors",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositorySetActiveConnector",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/connectors",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "connectorId"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryRemoveActiveConnector",
+    "method": "DELETE",
+    "path": "/rest/workspaces/{workspaceId}/connectors/{connectorId}",
+    "path_params": [
+     "workspaceId",
+     "connectorId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryAddConversation",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/conversations",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "conversationId"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryRemoveConversation",
+    "method": "DELETE",
+    "path": "/rest/workspaces/{workspaceId}/conversations/{conversationId}",
+    "path_params": [
+     "workspaceId",
+     "conversationId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryDeleteWorkspaceFile",
+    "method": "DELETE",
+    "path": "/rest/workspaces/{workspaceId}/files",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryListWorkspaceFiles",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}/files",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryGetWorkspaceFileContent",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}/files/content",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositoryCreateWorkspaceFolder",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/files/mkdir",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "path"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryMoveWorkspaceFile",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/files/move",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "src",
+     "dst",
+     "srcAssetId"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryUploadWorkspaceFile",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/files/upload",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "fileName",
+     "mimeType",
+     "content"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryGetWorkspacePermissions",
+    "method": "GET",
+    "path": "/rest/workspaces/{workspaceId}/permissions",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": null
+   },
+   {
+    "operation": "workspaceRepositorySetProjectEmailAccess",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/permissions/email",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "email",
+     "accessLevel"
+    ]
+   },
+   {
+    "operation": "workspaceRepositorySetProjectOrgAccess",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/permissions/org",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "accessLevel"
+    ]
+   },
+   {
+    "operation": "workspaceRepositorySetProjectPublicAccess",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/permissions/public",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "accessLevel"
+    ]
+   },
+   {
+    "operation": "workspaceRepositorySetProjectTeamAccess",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/permissions/team",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "teamId",
+     "accessLevel"
+    ]
+   },
+   {
+    "operation": "workspaceRepositorySetProjectUserIdAccess",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/permissions/user-id",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "userId",
+     "accessLevel"
+    ]
+   },
+   {
+    "operation": "workspaceRepositoryShareProject",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/share",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "grants"
+    ]
+   },
+   {
+    "operation": "workspaceRepositorySetSharedWorkspaceDecision",
+    "method": "POST",
+    "path": "/rest/workspaces/{workspaceId}/share-decision",
+    "path_params": [
+     "workspaceId"
+    ],
+    "query_params": [],
+    "body_fields": [
+     "decision"
+    ]
+   }
+  ],
+  "unmapped_paths": [
+   "/api/auth",
+   "/api/auth-status",
+   "/api/auth/",
+   "/api/consent-choice",
+   "/api/exchange-token/",
+   "/api/github/installations",
+   "/api/log",
+   "/api/log_metric",
+   "/api/release-notes",
+   "/rest/agent-sandbox/fork-binding",
+   "/rest/agent-sandbox/preview-token",
+   "/rest/agent-sandbox/preview-visibility",
+   "/rest/agent-sandbox/sessions",
+   "/rest/agent-sandbox/sessions/with-image",
+   "/rest/agent-sandbox/sessions/{sessionId}",
+   "/rest/agent-sandbox/sessions/{sessionId}/hibernate",
+   "/rest/agent-sandbox/sessions/{sessionId}/logs",
+   "/rest/agent-sandbox/sessions/{sessionId}/preview",
+   "/rest/agent-sandbox/sessions/{sessionId}/restore",
+   "/rest/agent-sandbox/sessions/{sessionId}/shared-seed",
+   "/rest/agent-sandbox/sessions/{sessionId}/snapshot",
+   "/rest/agent-sandbox/sessions/{sessionId}/status",
+   "/rest/agent-sandbox/shared-seed/revoke",
+   "/rest/app-deployer/v1/custom-domains/{domain_id}",
+   "/rest/app-deployer/v1/deployments/{deployment_id}",
+   "/rest/app-deployer/v1/deployments/{deployment_id}/build-logs",
+   "/rest/app-deployer/v1/deployments/{deployment_id}/status",
+   "/rest/app-deployer/v1/moderation-reports",
+   "/rest/app-deployer/v1/ping",
+   "/rest/app-deployer/v1/projects",
+   "/rest/app-deployer/v1/projects/{project_id}/custom-domains",
+   "/rest/app-deployer/v1/projects/{project_id}/env-vars",
+   "/rest/app-deployer/v1/projects/{project_id}/forking",
+   "/rest/app-deployer/v1/projects/{project_id}/og-image",
+   "/rest/app-deployer/v1/projects/{project_id}/remix-eligibility",
+   "/rest/app-deployer/v1/projects/{project_id}/shares",
+   "/rest/app-deployer/v1/projects/{project_id}/visibility",
+   "/rest/app-deployer/v1/projects/{project_id}/xai-api-key",
+   "/rest/app-deployer/v1/x-shares/{share_id}",
+   "/rest/auth/create-anon-user",
+   "/rest/auth/create-anon-user-challenge",
+   "/rest/auth/create-cookie-setter-link",
+   "/rest/auth/create-oauth-connector",
+   "/rest/auth/create-session",
+   "/rest/auth/create-session-v2",
+   "/rest/auth/create-x-integration-user",
+   "/rest/auth/create-x-user-session",
+   "/rest/auth/delete-oauth-connnector",
+   "/rest/auth/delete-session",
+   "/rest/auth/edit-user",
+   "/rest/auth/finish-mfa-verification",
+   "/rest/auth/get-auth-status",
+   "/rest/auth/get-team",
+   "/rest/auth/get-user",
+   "/rest/auth/get-user-feature-controls",
+   "/rest/auth/link-account",
+   "/rest/auth/link-x-account-by-token",
+   "/rest/auth/list-mfa-devices",
+   "/rest/auth/list-oauth-connectors",
+   "/rest/auth/list-teams",
+   "/rest/auth/refresh-x-subscription-status",
+   "/rest/auth/resend-email-validation-email",
+   "/rest/auth/restore-deleted-user",
+   "/rest/auth/set-birth-date",
+   "/rest/auth/set-email-address",
+   "/rest/auth/set-tos-accepted",
+   "/rest/auth/set-x-user-details",
+   "/rest/auth/soft-delete-user",
+   "/rest/auth/start-mfa-verification",
+   "/rest/auth/swap-account-credentials",
+   "/rest/auth/update-profile-image",
+   "/rest/auth/update-user-feature-controls",
+   "/rest/auth/update-x-integration-user-status",
+   "/rest/catalog-connectors/list",
+   "/rest/connectors/assets/list",
+   "/rest/connectors/box/access-token",
+   "/rest/connectors/create",
+   "/rest/connectors/finance/accounts",
+   "/rest/connectors/finance/connections",
+   "/rest/connectors/finance/connections/delete",
+   "/rest/connectors/finance/plaid/complete-session",
+   "/rest/connectors/finance/plaid/exchange",
+   "/rest/connectors/finance/plaid/link-token",
+   "/rest/connectors/finance/plaid/reauth-complete",
+   "/rest/connectors/get",
+   "/rest/connectors/google-drive/access-token",
+   "/rest/connectors/list",
+   "/rest/connectors/list-available-v2",
+   "/rest/connectors/list-available-v2-admin",
+   "/rest/connectors/list-for-user",
+   "/rest/connectors/list-v2",
+   "/rest/connectors/list-v2-admin",
+   "/rest/connectors/onedrive/access-token",
+   "/rest/connectors/remove",
+   "/rest/connectors/sync-logs",
+   "/rest/connectors/sync/trigger",
+   "/rest/connectors/update",
+   "/rest/conversations/files/content",
+   "/rest/conversations/files/download-zip",
+   "/rest/conversations/files/imagine-asset",
+   "/rest/conversations/files/list",
+   "/rest/conversations/{conversationId}/files",
+   "/rest/conversations/{conversationId}/files/content",
+   "/rest/conversations/{conversationId}/files/upload",
+   "/rest/datasource-credentials/delete",
+   "/rest/datasource-credentials/get",
+   "/rest/datasource-credentials/set",
+   "/rest/finance",
+   "/rest/finance/{ticker}/chart/{timespan}",
+   "/rest/finance/{ticker}/financials/{timeframe}",
+   "/rest/finance/{ticker}/mini_summary",
+   "/rest/finance/{ticker}/related_tickers",
+   "/rest/finance/{ticker}/summary",
+   "/rest/get-auth-url",
+   "/rest/github/install-callback",
+   "/rest/github/install-url",
+   "/rest/github/installations",
+   "/rest/github/installations/{installationId}",
+   "/rest/github/installations/{installationId}/validate",
+   "/rest/github/oauth",
+   "/rest/github/oauth-callback",
+   "/rest/github/oauth-url",
+   "/rest/github/oauth/info",
+   "/rest/github/repositories",
+   "/rest/github/repositories/{owner}/{repo}",
+   "/rest/github/repositories/{owner}/{repo}/branches",
+   "/rest/github/repositories/{owner}/{repo}/compare/{range}",
+   "/rest/github/repositories/{owner}/{repo}/pull-requests",
+   "/rest/github/repositories/{owner}/{repo}/pull-requests/{pullNumber}",
+   "/rest/github/token/validate",
+   "/rest/grok-business/attach-payment-method",
+   "/rest/grok-business/cancel-seats",
+   "/rest/grok-business/cancel-subscription",
+   "/rest/grok-business/catalog",
+   "/rest/grok-business/fix-payment-method",
+   "/rest/grok-business/initiate-payment-method",
+   "/rest/grok-business/inventory",
+   "/rest/grok-business/payment-methods",
+   "/rest/grok-business/personal-team-conversion",
+   "/rest/grok-business/purchase-seats",
+   "/rest/grok-business/reinstate-subscription",
+   "/rest/grok-business/remove-user",
+   "/rest/grok-business/teams",
+   "/rest/grok-for-teams/feature-controls",
+   "/rest/grok-for-teams/guardrails",
+   "/rest/grok-for-teams/organization-admin-controls",
+   "/rest/mcp-app/call-tool",
+   "/rest/mcp-app/list-resource-templates",
+   "/rest/mcp-app/list-resources",
+   "/rest/mcp-app/read-resource",
+   "/rest/mcp/discovered-tools/list",
+   "/rest/mcp/oauth-credentials/set",
+   "/rest/mcp/server-configs/build",
+   "/rest/mcp/validate-url",
+   "/rest/media/assets/{assetId}/layers",
+   "/rest/media/canvas/assets",
+   "/rest/media/canvas/create",
+   "/rest/media/canvas/delete",
+   "/rest/media/canvas/ensure-conversation",
+   "/rest/media/canvas/get",
+   "/rest/media/canvas/list",
+   "/rest/media/canvas/node/add-to-group",
+   "/rest/media/canvas/node/bulk-get",
+   "/rest/media/canvas/node/create",
+   "/rest/media/canvas/node/delete",
+   "/rest/media/canvas/node/list",
+   "/rest/media/canvas/node/patch",
+   "/rest/media/canvas/node/remove-from-group",
+   "/rest/media/canvas/node/restore",
+   "/rest/media/canvas/node/update",
+   "/rest/media/canvas/set-thumbnail",
+   "/rest/media/canvas/update",
+   "/rest/media/collection/assets/add",
+   "/rest/media/collection/assets/list",
+   "/rest/media/collection/assets/remove",
+   "/rest/media/collection/create",
+   "/rest/media/collection/delete",
+   "/rest/media/collection/for-asset",
+   "/rest/media/collection/get",
+   "/rest/media/collection/list",
+   "/rest/media/collection/update",
+   "/rest/media/conversation/create",
+   "/rest/media/conversation/get",
+   "/rest/media/folder/bulk-add",
+   "/rest/media/folder/bulk-remove",
+   "/rest/media/folder/create",
+   "/rest/media/folder/delete",
+   "/rest/media/folder/list",
+   "/rest/media/folder/update",
+   "/rest/media/generate-music",
+   "/rest/media/generate-voice",
+   "/rest/media/gifs/search",
+   "/rest/media/gifs/trending",
+   "/rest/media/imagine/delete-all",
+   "/rest/media/imagine/generation_estimate",
+   "/rest/media/imagine/quota_info",
+   "/rest/media/pipeline/cancel",
+   "/rest/media/pipeline/resume",
+   "/rest/media/pipeline/run",
+   "/rest/media/pipeline/template-folder/create",
+   "/rest/media/pipeline/template-folder/delete",
+   "/rest/media/pipeline/template-folder/list",
+   "/rest/media/pipeline/template-folder/update",
+   "/rest/media/pipeline/template/create",
+   "/rest/media/pipeline/template/delete",
+   "/rest/media/pipeline/template/fork",
+   "/rest/media/pipeline/template/get",
+   "/rest/media/pipeline/template/list",
+   "/rest/media/pipeline/template/publish",
+   "/rest/media/pipeline/template/rollback",
+   "/rest/media/pipeline/template/save",
+   "/rest/media/pipeline/template/unsave",
+   "/rest/media/pipeline/template/update",
+   "/rest/media/post/bulk-get",
+   "/rest/media/post/bulk-unlike",
+   "/rest/media/post/create",
+   "/rest/media/post/create-link",
+   "/rest/media/post/delete",
+   "/rest/media/post/delete-all",
+   "/rest/media/post/folders",
+   "/rest/media/post/get",
+   "/rest/media/post/imagine-feed",
+   "/rest/media/post/like",
+   "/rest/media/post/list",
+   "/rest/media/post/list-shared-posts",
+   "/rest/media/post/prompt-details",
+   "/rest/media/post/set-visibility",
+   "/rest/media/post/unlike",
+   "/rest/media/projects/assets/add",
+   "/rest/media/reference/assets/add",
+   "/rest/media/reference/assets/remove",
+   "/rest/media/reference/create",
+   "/rest/media/reference/delete",
+   "/rest/media/reference/get",
+   "/rest/media/reference/list",
+   "/rest/media/reference/update",
+   "/rest/media/search/debug",
+   "/rest/media/search/query",
+   "/rest/media/search/status",
+   "/rest/media/search/trigger",
+   "/rest/media/segment",
+   "/rest/media/video-sequence/create",
+   "/rest/media/video/caption",
+   "/rest/media/video/music",
+   "/rest/media/video/upscale",
+   "/rest/oauth/auth-url",
+   "/rest/oauth/connector-scope-groups",
+   "/rest/oauth/delete-oauth-connector",
+   "/rest/oauth/exchange-code",
+   "/rest/onboarding-prompts/create",
+   "/rest/onboarding-prompts/delete",
+   "/rest/onboarding-prompts/list",
+   "/rest/onboarding-prompts/update",
+   "/rest/onboarding/for-user",
+   "/rest/shared-connectors/catalog-admin",
+   "/rest/shared-connectors/tools/list",
+   "/rest/shared-connectors/tools/set",
+   "/rest/sharepoint/sites/list",
+   "/rest/sharepoint/sites/set-allowed",
+   "/rest/task-schedules",
+   "/rest/task/task-schedules",
+   "/rest/task/tools",
+   "/rest/tasks",
+   "/rest/tasks/archive",
+   "/rest/tasks/conversation/{conversationId}",
+   "/rest/tasks/inactive",
+   "/rest/tasks/latest/results/{taskId}",
+   "/rest/tasks/responses/{conversationId}",
+   "/rest/tasks/results/{taskId}",
+   "/rest/tasks/stat",
+   "/rest/tasks/usage",
+   "/rest/team/connector-settings/get",
+   "/rest/team/connector-settings/set",
+   "/rest/team/history"
+  ]
+ },
+ "app": {
+  "package": "ai.x.grok",
+  "version": "1.2.66-release.00",
+  "version_code": 11266200,
+  "min_sdk": 32,
+  "target_sdk": 36,
+  "transport": "gRPC (Square Wire, protobuf) + WebSocket voice; auth via accounts.x.ai OAuth bearer; headers x-xai-app, x-xai-request-id",
+  "hosts": [
+   "grok.com",
+   "accounts.x.ai",
+   "grok-v2.x.ai",
+   "cdn.x.ai",
+   "assets.x.ai",
+   "mcp-sandbox.grokusercontent.com"
+  ],
+  "websockets": [
+   "wss://grok-v2.x.ai/ws/app_chat/stream_audio",
+   "wss://grok-v2.x.ai/ws/imagine/listen",
+   "wss://grok.com/ws/bot/",
+   "wss://grok.com/ws/mgw/",
+   "wss://grok.com/ws/v1/stt"
+  ],
+  "grpc_services": {
+   "anon_user.AnonUser": [
+    "CreateAnonUser",
+    "CreateChallenge"
+   ],
+   "auth_mgmt.AuthManagement": [
+    "BatchGetUsers",
+    "CreateCookieSetterLink",
+    "CreateSessionV2",
+    "DeleteSession",
+    "EditUser",
+    "FinishAndroidRestoreKeyRegistration",
+    "FinishMfaVerification",
+    "GetAuthUrl",
+    "GetCursorLinkState",
+    "GetNotificationPreferences",
+    "GetUser",
+    "GetUserInfo",
+    "ListMfaDevices",
+    "ListUsers",
+    "RedeemSessionHandoffCode",
+    "ReportCursorUnificationPurchase",
+    "SendUserEmail",
+    "SetBirthDate",
+    "SetMarketingOptIn",
+    "SetTosAcceptedVersion",
+    "SoftDeleteUser",
+    "StartAndroidRestoreKeyRegistration",
+    "StartAndroidRestoreKeySignIn",
+    "StartMfaVerification",
+    "UpdateProfileImage"
+   ],
+   "commerce.billing.v1.AcquisitionService": [
+    "Acquire",
+    "RestoreStorePurchases"
+   ],
+   "commerce.prepurchase.v1.PrePurchaseService": [
+    "MultiGetSkuPricings"
+   ],
+   "commerce.subscription.v1.SubscriptionService": [
+    "GetSubscriptions",
+    "GetXGrantOffer"
+   ],
+   "grok_api.AgentSandbox": [
+    "MintPreviewToken"
+   ],
+   "grok_api.AttestationService": [
+    "GetAttestationChallenge",
+    "RegisterAttestation"
+   ],
+   "grok_api.AutomationsService": [
+    "CreateAutomation",
+    "DeleteAutomation",
+    "GetAutomation",
+    "GetAutomationRuns",
+    "ListAutomations",
+    "ListTriggerCatalog",
+    "ListTriggerResources",
+    "PauseAutomation",
+    "RotateAutomationWebhookSecret",
+    "RunAutomationNow",
+    "UpdateAutomation"
+   ],
+   "grok_api.Avatars": [
+    "GetCompanionConversations"
+   ],
+   "grok_api.Chat": [
+    "AddResponse",
+    "AskToShareConversation",
+    "ChooseSBSResponse",
+    "CloneConversation",
+    "CloneConversationSandbox",
+    "CreateConversation",
+    "CreateConversationAndRespond",
+    "DeleteConversation",
+    "DeleteShareLink",
+    "DeleteUserMemoryBlurb",
+    "DeployApp",
+    "DownloadAppWorkspace",
+    "ExportAppToGithub",
+    "GetConversation",
+    "GetConversation_V2",
+    "GetConversations",
+    "GetFileMetadata",
+    "GetImportedMemoryStatus",
+    "GetShareLink",
+    "GetShareLinkSubAgent",
+    "GetUserMemoryBlurb",
+    "ImportMemory",
+    "ListConversations",
+    "ListResponseNodes",
+    "ListResponses",
+    "ListShareLinkSummaries",
+    "ListShareLinks",
+    "ListSoftDeletedConversations",
+    "ReadResponse",
+    "ReconnectResponse",
+    "ReconnectResponseV2",
+    "RecordOnboardingEvent",
+    "RestoreSoftDeletedConversation",
+    "ShareConversation",
+    "SoftDeleteAllConversations",
+    "SoftDeleteConversation",
+    "StartTemplateChat",
+    "StopConversationInflightResponses",
+    "StopInflightResponse",
+    "TextToSpeech",
+    "UpdateConversation",
+    "UploadFileAbort",
+    "UploadFileComplete",
+    "UploadFileInit",
+    "UploadFileStatus"
+   ],
+   "grok_api.GrokForTeams": [
+    "GetTeamPublicSettings"
+   ],
+   "grok_api.GrokForTeamsFeatureControls": [
+    "GetFeatureControls",
+    "GetOrganizationAdminControls"
+   ],
+   "grok_api.Media": [
+    "AddAssetsToCollection",
+    "AddMediaReferenceAssets",
+    "AddMusicToVideo",
+    "BulkUnlikeMediaPosts",
+    "CancelPipeline",
+    "CaptionVideo",
+    "CreateAssetCollection",
+    "CreateMediaPost",
+    "CreateMediaReference",
+    "DeleteAllMediaPostData",
+    "DeleteAssetCollection",
+    "DeleteCanvasDocument",
+    "DeleteMediaPost",
+    "DeleteMediaReference",
+    "GenerateMusic",
+    "GenerateVoice",
+    "GetCanvasDocument",
+    "GetImagineQuotaInfo",
+    "GetMediaPost",
+    "GetMediaReference",
+    "GetMediaSearchStatus",
+    "GetPipelineTemplate",
+    "Like",
+    "ListAssetCollectionItems",
+    "ListAssetCollections",
+    "ListCollectionsForAsset",
+    "ListMediaPosts",
+    "ListMediaReferences",
+    "ListPipelineTemplates",
+    "RemoveAssetsFromCollection",
+    "RemoveMediaReferenceAsset",
+    "RunTemplatePipeline",
+    "SearchMediaPosts",
+    "SegmentImage",
+    "TriggerMediaSearchIndex",
+    "UpdateAssetCollection",
+    "UpdateMediaReference",
+    "UpscaleVideo"
+   ],
+   "grok_api.Models": [
+    "ListModes"
+   ],
+   "grok_api.Notifications": [
+    "ListNotifications",
+    "UpdateAccessRequestStatus"
+   ],
+   "grok_api.RateLimits": [
+    "GetRateLimits"
+   ],
+   "grok_api.Settings": [
+    "AddMobileDeviceNotificationToken",
+    "GetIntercomJwt",
+    "GetUserSettings",
+    "SetUserSettings",
+    "SubmitTidaReport",
+    "UserIssueReport"
+   ],
+   "grok_api.Skills": [
+    "ListSkills"
+   ],
+   "grok_api.SuggestionService": [
+    "StreamSuggestions"
+   ],
+   "grok_api.UserSkills": [
+    "DeleteUserSkill",
+    "ListUserSkills",
+    "ReadUserSkillFile",
+    "SetUserSkillEnabled",
+    "UploadUserSkill"
+   ],
+   "grok_api.VerifiedAge": [
+    "VerifiedAgePersonaStatus",
+    "VerifiedAgeVerifySelfie"
+   ],
+   "grok_api.Voice": [
+    "SpeechToText"
+   ],
+   "grok_api_v2.AssetRepository": [
+    "AskToShareAsset",
+    "CloneAssets",
+    "CreateAsset",
+    "DeleteAsset",
+    "GetAssetMetadata",
+    "GetStorageUsageInfo",
+    "ListAssetMetadata",
+    "ShareAsset",
+    "UpdateAsset"
+   ],
+   "grok_api_v2.FilesService": [
+    "GetFileContentV2",
+    "ListFilesV2"
+   ],
+   "grok_api_v2.GrokBuildBilling": [
+    "GetAutoTopupRule",
+    "GetGrokCreditsConfig"
+   ],
+   "grok_api_v2.Subscriptions": [
+    "GetGoogleObfuscatedId",
+    "GetProductsInfo",
+    "GetSubscriptions",
+    "GetTeamsWhereUserHasActiveSub",
+    "ReportGooglePurchase"
+   ],
+   "grok_api_v2.SystemPromptRepository": [
+    "GetSystemPrompt"
+   ],
+   "grok_api_v2.WorkspaceRepository": [
+    "AddConversation",
+    "CloneWorkspace",
+    "CreateWorkspace",
+    "CreateWorkspaceFolder",
+    "DeleteWorkspace",
+    "DeleteWorkspaceFile",
+    "GetWorkspace",
+    "GetWorkspaceFileContent",
+    "GetWorkspacePermissions",
+    "ListSharedWorkspaces",
+    "ListWorkspaceFiles",
+    "ListWorkspaces",
+    "MoveWorkspaceFile",
+    "SetProjectEmailAccess",
+    "SetProjectPublicAccess",
+    "SetProjectTeamAccess",
+    "SetProjectUserIdAccess",
+    "SetSharedWorkspaceDecision",
+    "SetWorkspaceComputerRoot",
+    "UpdateWorkspace",
+    "UploadWorkspaceFile"
+   ],
+   "prod.grok.app_builder_deployer.v1.BuildDeployerService": [
+    "AddCustomDomain",
+    "GetCustomDomainStatus",
+    "GetLatestDeployment",
+    "InitiateXShare",
+    "ListAppShares",
+    "ListCustomDomains",
+    "ListEnvVars",
+    "ListProjects",
+    "PollDeployment",
+    "RemoveCustomDomain",
+    "RemoveEnvVars",
+    "RevokeAppShare",
+    "SetAppVisibility",
+    "SetEnvVars",
+    "SetProjectForking",
+    "SetProjectXaiApiKeyDisabled",
+    "ShareApp",
+    "UnpublishProject"
+   ],
+   "prod.grok.connectors.manager.ConnectorFinance": [
+    "CreatePlaidLinkToken",
+    "DeleteFinancialConnection",
+    "ExchangePlaidPublicToken",
+    "ListFinancialConnections"
+   ],
+   "prod.grok.connectors.manager.ConnectorManager": [
+    "CreateConnector",
+    "GatewayReadResource",
+    "GetBoxClientAccessToken",
+    "GetGoogleDriveClientAccessToken",
+    "GetOneDriveClientAccessToken",
+    "ListAvailableConnectorsV2",
+    "ListConnectorsV2",
+    "ListMcpDiscoveredTools",
+    "McpAppCallTool",
+    "McpAppListResourceTemplates",
+    "McpAppListResources",
+    "McpAppReadResource",
+    "RemoveConnector",
+    "SetMcpOauthCredentials",
+    "UpdateConnector",
+    "ValidateMcpServerUrl"
+   ],
+   "prod.grok.connectors.manager.ConnectorOauth": [
+    "DeleteOauthConnector",
+    "ExchangeCode",
+    "GetAuthUrl"
+   ],
+   "prod_mc_billing.ConsumerUiSvc": [
+    "GetPrepaidBenefits",
+    "GetRemainingResets",
+    "RedeemReset"
+   ]
+  },
+  "grpc_method_count": 237
+ }
+}

@@ -125,3 +125,62 @@ chat + follow-up multi-turn recall all passed. Findings from that run:
   unlike the Gemini/Claude cookie-transfer failures.
 
 Browser (DOM) mode remains available; `--http` is the verified path.
+
+## Full action catalog (2026-12-23)
+
+`catalog.json` + the generic dispatcher incorporate every mapped action:
+
+- **284 web operations** with method/path/path-params/query-params and,
+  where the serializer is inline, body fields — extracted from the
+  generated REST client in 182 JS chunks (`tools/extract_catalog.py`).
+  Methods: POST 133, GET 108, DELETE 29, PUT 10, PATCH 4.
+- **274 further web paths** (media 91, auth 36, connectors 23, github 17,
+  app-deployer 16, agent-sandbox 14, …) appear only in a route allowlist
+  in the home bundles; their clients live in lazy chunks, so the method
+  is not in the bundle evidence. They are callable via
+  `call-path METHOD PATH` — live probes: `POST /rest/media/canvas/list`
+  and `POST /rest/connectors/list-for-user` reach the backend
+  (401/400), `GET` on the former is 501.
+- CLI: `actions [--search X] [--method M]`, `call OPERATION
+  [--param k=v] [--query k=v] [--body JSON|@file] [--yes]`,
+  `call-path METHOD PATH …`, shortcuts `whoami/settings/automations/
+  workspaces/assets/voices/subscriptions/usage/memory/suggestions`.
+  Destructive operations (DELETE, delete/remove/revoke/…) require
+  `--yes`. NDJSON stream operations return `stream_events`.
+
+## Android app map (static, 2026-12-23)
+
+Base APK `ai.x.grok` 1.2.66-release.00 (11266200), minSdk 32,
+targetSdk 36, 58 MB, 7 dex files — static analysis only, never run.
+
+- Transport is **gRPC (Square Wire + protobuf)**, not the web REST
+  surface: **237 methods across 33 services** in `catalog.json`
+  (`grok_api.Chat` 45, `grok_api.Media` 38, `auth_mgmt.AuthManagement`
+  25, `grok_api_v2.WorkspaceRepository` 21, app-builder deployer 18,
+  connectors 23, automations 11, …). The web `/rest/` API is the
+  gRPC-gateway transcoding of the same services (operation names match:
+  `chatCreateConversationAndRespond` ↔ `grok_api.Chat/
+  CreateConversationAndRespond`).
+- Auth: `accounts.x.ai` OAuth bearer (`OAuthBearerClient`; google / x /
+  apple / email-password / android-restore-key), headers `x-xai-app`
+  and `x-xai-request-id`; `MODEL_MODE_*` enum identical to web.
+- Voice/media WebSockets: `wss://grok-v2.x.ai/ws/app_chat/stream_audio`,
+  `wss://grok-v2.x.ai/ws/imagine/listen`, `wss://grok.com/ws/bot/`,
+  `wss://grok.com/ws/mgw/`, `wss://grok.com/ws/v1/stt`.
+- Hosts: `grok.com`, `accounts.x.ai`, `grok-v2.x.ai`, `cdn.x.ai`,
+  `assets.x.ai`, `mcp-sandbox.grokusercontent.com`.
+- `python grok.py app [--search X]` lists the app gRPC surface.
+  The CLI drives the web transcoding of these actions; speaking raw
+  gRPC/protobuf from the CLI is not implemented (no proto schemas).
+
+## Deep test (2026-12-23)
+
+- Mock-dispatch of **all 284 catalog operations**: method + substituted
+  path verified per operation (`test_catalog.py`); suite 24/24 with
+  `test_grok_http.py`, also green in a fresh home directory.
+- Live unauthenticated boundary across groups (conversations, settings,
+  automations, workspaces, voices, subscriptions, usage): all classify
+  `auth-expired` (401 code 16), no crashes; guest `suggestions` returns
+  real completions; destructive gate and missing-param errors verified.
+- Authenticated deep test of the new dispatcher still needs a fresh
+  `sso` jar (the 2026-12-22 jar was deleted after verification).

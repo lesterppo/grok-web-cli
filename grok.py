@@ -777,6 +777,243 @@ def grok_chat_http(prompt, model=MODEL_FAST, conv_file=None, fresh=False,
     return text, time.time() - started
 
 
+# ---------------------------------------------------------------------------
+# Full action catalog dispatcher (website /rest/ operations + app gRPC map).
+# Catalog: catalog.json beside this file (284 web operations with methods,
+# 274 further web paths whose method is not in the home bundles, 237 app
+# gRPC methods across 33 services). Mapped 2026-12-23; see docs/BACKEND.md.
+# ---------------------------------------------------------------------------
+CATALOG_FILE = Path(__file__).resolve().parent / "catalog.json"
+DESTRUCTIVE_RE = re.compile(
+    r"(delete|remove|revoke|soft.?delete|unpublish|disconnect|clear|purge)",
+    re.IGNORECASE)
+STREAM_PATHS = ("/rest/app-chat/conversations/new",
+                "/rest/suggestions/stream")
+
+def load_catalog():
+    if not CATALOG_FILE.exists():
+        fail("no-catalog", f"catalog.json not found beside grok.py ({CATALOG_FILE})")
+    return json.loads(CATALOG_FILE.read_text())
+
+def find_operation(catalog, name):
+    ops = catalog["web"]["operations"]
+    exact = [o for o in ops if o.get("operation") == name]
+    if exact:
+        return exact[0]
+    low = name.lower()
+    hits = [o for o in ops if low in (o.get("operation") or "").lower()
+            or low in o["path"].lower()]
+    if len(hits) == 1:
+        return hits[0]
+    if hits:
+        fail("ambiguous", "Multiple matches: " + ", ".join(
+            f"{h['method']} {h['path']} ({h.get('operation')})" for h in hits[:12]))
+    fail("unknown-action", f"No operation matching {name!r}. "
+                           "Run: python grok.py actions --search <text>")
+
+def build_path(template, params):
+    path = template
+    for key in re.findall(r"\{([A-Za-z0-9_]+)\}", template):
+        if key not in params:
+            fail("missing-param", f"Path {template} needs --param {key}=...")
+        path = path.replace("{" + key + "}",
+                            urllib.request.quote(str(params[key]), safe=""))
+    return path
+
+def is_destructive(entry):
+    return entry["method"] == "DELETE" or bool(
+        DESTRUCTIVE_RE.search(entry.get("operation") or "")
+        or DESTRUCTIVE_RE.search(entry["path"]))
+
+def parse_kv(items):
+    out = {}
+    for item in items or []:
+        if "=" not in item:
+            fail("bad-arg", f"Expected key=value, got {item!r}")
+        k, v = item.split("=", 1)
+        try:
+            out[k] = json.loads(v)
+        except Exception:
+            out[k] = v
+    return out
+
+def parse_body_arg(value):
+    if value is None:
+        return None
+    if value.startswith("@"):
+        return json.loads(Path(value[1:]).read_text())
+    return json.loads(value)
+
+class _AnyResponse:
+    pass
+
+def request_any(client, method, path, body=None, query=None):
+    """Like request_json but tolerates NDJSON streams and plain text."""
+    if query:
+        qs = "&".join(f"{urllib.request.quote(str(k))}="
+                      f"{urllib.request.quote(str(v))}"
+                      for k, v in query.items())
+        path = path + ("&" if "?" in path else "?") + qs
+    last = None
+    for attempt in range(6):
+        if attempt:
+            time.sleep(0.4 * attempt)
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(BASE_URL + path, data=data,
+                                     headers=client._headers(), method=method)
+        try:
+            with client._open(req) as r:
+                text = r.read().decode("utf-8", "replace")
+                ctype = r.headers.get("content-type", "") \
+                    if hasattr(r, "headers") else ""
+            break
+        except urllib.error.HTTPError as e:
+            text = e.read().decode("utf-8", "replace")
+            raise GrokHTTPError(classify_http_error(e.code, text),
+                                text[:300], e.code)
+        except (urllib.error.URLError, http.client.HTTPException,
+                ConnectionError, TimeoutError) as e:
+            last = e
+    else:
+        raise GrokHTTPError("network", str(last)[:300])
+    if not text.strip():
+        return {}
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    lines = [l for l in text.splitlines() if l.strip()]
+    parsed = []
+    for line in lines:
+        try:
+            parsed.append(json.loads(line))
+        except json.JSONDecodeError:
+            return {"text": text[:4000]}
+    return {"stream_events": parsed}
+
+def call_entry(client, entry, params=None, query=None, body=None, yes=False):
+    if is_destructive(entry) and not yes:
+        fail("needs-yes", f"{entry['method']} {entry['path']} is destructive; "
+                          "re-run with --yes to confirm")
+    path = build_path(entry["path"], params or {})
+    if entry["method"] == "POST" and (entry["path"] in STREAM_PATHS
+                                      or entry["path"].endswith("/responses")):
+        events = list(client.stream_chat(path, body or {}))
+        return {"stream_events": events}
+    return request_any(client, entry["method"], path, body=body, query=query)
+
+SHORTCUTS = {
+    # name: (operation, default body or None)
+    "whoami": (None, None),  # special: /api/auth/session
+    "settings": ("settingsGetUserSettings", None),
+    "automations": ("automationsServiceListAutomations", None),
+    "workspaces": ("workspaceRepositoryListWorkspaces", None),
+    "assets": ("assetRepositoryListAssetMetadata", None),
+    "voices": ("voiceListVoices", None),
+    "subscriptions": ("subscriptionsGetSubscriptions", None),
+    "usage": ("rateLimitsGetFreeUsageGates", None),
+    "memory": ("chatGetMemory", None),
+}
+
+def run_catalog_command(argv):
+    """Handle: actions | call | call-path | app | <shortcut> [args]"""
+    cmd, rest = argv[0], argv[1:]
+    catalog = load_catalog()
+    if cmd == "actions":
+        search, method = None, None
+        it = iter(range(len(rest)))
+        for i in it:
+            if rest[i] == "--search" and i + 1 < len(rest):
+                search = rest[i + 1].lower()
+            elif rest[i] == "--method" and i + 1 < len(rest):
+                method = rest[i + 1].upper()
+        rows = []
+        for o in catalog["web"]["operations"]:
+            if method and o["method"] != method:
+                continue
+            hay = f"{o.get('operation') or ''} {o['path']}".lower()
+            if search and search not in hay:
+                continue
+            rows.append(o)
+        for o in rows:
+            print(f"{o['method']:6} {o['path']}  {o.get('operation') or ''}")
+        print(json.dumps({"ok": True, "shown": len(rows),
+                          "total_operations": len(catalog["web"]["operations"]),
+                          "unmapped_paths": len(catalog["web"]["unmapped_paths"])}))
+        return
+    if cmd == "app":
+        search = rest[rest.index("--search") + 1].lower() \
+            if "--search" in rest else None
+        n = 0
+        for svc, methods in catalog["app"]["grpc_services"].items():
+            for m in methods:
+                if search and search not in f"{svc}/{m}".lower():
+                    continue
+                print(f"{svc}/{m}")
+                n += 1
+        print(json.dumps({"ok": True, "shown": n,
+                          "grpc_methods": catalog["app"]["grpc_method_count"],
+                          "app_version": catalog["app"]["version"]}))
+        return
+    # call / call-path / shortcuts share option parsing
+    params, query, body, yes = {}, {}, None, False
+    positional = []
+    i = 0
+    while i < len(rest):
+        a = rest[i]
+        if a == "--param":
+            params.update(parse_kv([rest[i + 1]])); i += 2
+        elif a == "--query":
+            query.update(parse_kv([rest[i + 1]])); i += 2
+        elif a == "--body":
+            body = parse_body_arg(rest[i + 1]); i += 2
+        elif a == "--yes":
+            yes = True; i += 1
+        else:
+            positional.append(a); i += 1
+    client = GrokHTTP()
+    try:
+        if cmd == "call":
+            if not positional:
+                fail("bad-arg", "Usage: grok.py call OPERATION [--param k=v] "
+                                "[--query k=v] [--body JSON|@file] [--yes]")
+            entry = find_operation(catalog, positional[0])
+            result = call_entry(client, entry, params, query, body, yes)
+        elif cmd == "call-path":
+            if len(positional) < 2:
+                fail("bad-arg", "Usage: grok.py call-path METHOD PATH [...]")
+            entry = {"operation": None, "method": positional[0].upper(),
+                     "path": positional[1]}
+            result = call_entry(client, entry, params, query, body, yes)
+        elif cmd == "suggestions":
+            q = " ".join(positional)
+            result = request_any(client, "POST", "/rest/suggestions/stream",
+                                 body={"query": q, "acceptedTypes": [
+                                     {"type": "SUGGESTION_TYPE_GROK_COMPLETION",
+                                      "maxItems": 3}]})
+        elif cmd in SHORTCUTS:
+            op_name, default_body = SHORTCUTS[cmd]
+            if op_name is None:
+                result = client.session_status()
+                if isinstance(result, dict) and "session" in result:
+                    sess = result["session"] or {}
+                    result = {"status": result.get("status"),
+                              "email": sess.get("email"),
+                              "givenName": sess.get("givenName")}
+            else:
+                entry = find_operation(catalog, op_name)
+                result = call_entry(client, entry, params, query,
+                                    body if body is not None else default_body,
+                                    yes)
+        else:
+            fail("bad-arg", f"Unknown command {cmd!r}")
+    except GrokHTTPError as e:
+        fail(e.code, e.msg)
+    print(json.dumps(result, ensure_ascii=False)[:20000])
+
+CATALOG_COMMANDS = {"actions", "call", "call-path", "app", "suggestions"} \
+    | set(SHORTCUTS)
+
 def main():
     global _Q, _BRIEF
     
@@ -811,6 +1048,9 @@ def main():
     parser.add_argument("-q", "--quiet", action="store_true", help="Suppress stderr progress messages")
     parser.add_argument("--save-auth", action="store_true", help="Re-extract cookies from Firefox profiles")
     
+    if len(sys.argv) > 1 and sys.argv[1] in CATALOG_COMMANDS:
+        run_catalog_command(sys.argv[1:])
+        return
     args = parser.parse_args()
     _Q = args.quiet
     _BRIEF = args.brief
