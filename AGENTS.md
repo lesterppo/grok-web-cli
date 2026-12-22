@@ -27,7 +27,7 @@ grok.py                   # Single-file CLI (~870 lines)
 
 ## Key Design Decisions
 
-- **Direct HTTP backend exists** (mapped 2026-12-22, docs/BACKEND.md): grok.com serves a real `/rest/` JSON API (gRPC-gateway errors, NDJSON chat streams, `x-xai-request-id` header, no statsig signature in current bundles). The old claim that API endpoints return SPA HTML is wrong — that was true only of unknown paths. `--http` mode uses it; browser DOM mode stays default until a signed-in HTTP chat run is verified live.
+- **Direct HTTP backend exists** (mapped 2026-12-22, docs/BACKEND.md): grok.com serves a real `/rest/` JSON API (gRPC-gateway errors, NDJSON chat streams, `x-xai-request-id` header, no statsig signature in current bundles). The old claim that API endpoints return SPA HTML is wrong — that was true only of unknown paths. `--http` mode uses it and is verified live signed-in (2026-12-22); chat requires `modelMode` (not `modelName: fast`), follow-up stream is flat `result.{token,modelResponse}` while new-conversation wraps `result.response{...}`.
 - **Firefox over Chrome**: Chrome encrypts cookies with DPAPI (Windows) / Keychain (macOS). Firefox SQLite is readable cross-platform.
 - **message-bubble selector**: Grok renders chat messages as `<div class="message-bubble">`. The last one is always the assistant response.
 - **TipTap editor**: Grok uses a contenteditable `div.tiptap.ProseMirror` for input, not a standard `<textarea>`. Uses `page.keyboard.type()`.

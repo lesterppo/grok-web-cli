@@ -8,8 +8,8 @@ Two backends, same Firefox `sso` cookie auth:
 - **HTTP (`--http`)**: talks directly to grok.com's `/rest/` JSON backend
   (mapped 2026-12-22 via Colab browser capture + bundle analysis; see
   [docs/BACKEND.md](docs/BACKEND.md)). Stdlib only, no Playwright needed.
-  Authenticated chat is implemented from the web client's own serializers
-  and still awaits one signed-in end-to-end verification.
+  Authenticated chat verified live 2026-12-22 (doctor/models/list/
+  rate-limits, temporary + persistent multi-turn).
 
 ## Quick Start
 

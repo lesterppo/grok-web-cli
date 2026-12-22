@@ -75,6 +75,18 @@ class TestStreamCollect(unittest.TestCase):
                   {"result": {"response": {"token": "b"}}}]
         self.assertEqual(grok.collect_stream(events)[0], "ab")
 
+    def test_followup_flat_shape(self):
+        # Verified live 2026-12-22: follow-up stream is flat, not wrapped.
+        events = [
+            {"result": {"userResponse": {"responseId": "u2"}}},
+            {"result": {"token": "BAN", "isThinking": False}},
+            {"result": {"token": "ANA", "isThinking": False}},
+            {"result": {"modelResponse": {"responseId": "r2",
+                                          "message": "BANANA"}}},
+        ]
+        text, cid, rid = grok.collect_stream(events, "c1")
+        self.assertEqual((text, cid, rid), ("BANANA", "c1", "r2"))
+
     def test_error_event(self):
         with self.assertRaises(grok.GrokHTTPError):
             grok.collect_stream([{"error": {"message": "boom"}}])
@@ -93,7 +105,10 @@ class TestClient(unittest.TestCase):
         self.assertEqual((text, cid), ("ok", "c9"))
         self.assertTrue(cap["url"].endswith("/rest/app-chat/conversations/new"))
         self.assertEqual(cap["body"]["message"], "hi")
-        self.assertEqual(cap["body"]["modelName"], "fast")
+        # Verified live: modelMode is required, "fast" as modelName fails.
+        self.assertEqual(cap["body"]["modelMode"], "MODEL_MODE_FAST")
+        self.assertNotIn("modelName", cap["body"])
+        self.assertIn("deviceEnvInfo", cap["body"])
         self.assertIn("Cookie", cap["headers"])
         self.assertIn("X-xai-request-id", cap["headers"])
 
@@ -104,6 +119,7 @@ class TestClient(unittest.TestCase):
         self.assertTrue(cap["url"].endswith(
             "/rest/app-chat/conversations/c9/responses"))
         self.assertEqual(cap["body"]["parentResponseId"], "r1")
+        self.assertEqual(cap["body"]["modelMode"], "MODEL_MODE_FAST")
 
     def test_models_is_post(self):
         cap = {}

@@ -102,8 +102,26 @@ state file, and `--import-cookies FILE` for a jar you export yourself
 `auth-expired` (401), `bot-blocked` (403 + Cloudflare challenge),
 `forbidden`, `rate-limited` (429), `not-found`.
 
-**Unverified leg:** the authenticated chat stream has not yet been run
-against a live signed-in session — payloads come from the web client's
-own serializers and the unauthenticated boundary is verified live, but a
-signed-in end-to-end reply still needs one run with a real `sso` session.
-Browser (DOM) mode remains the default until that passes.
+**Authenticated leg VERIFIED live 2026-12-22** with a phone-extracted
+`sso` session (WebAPI Chat app) driven from a Linux VM: `--doctor`
+(session `authenticated`, defaultFreeModel `grok-3`), `--models`,
+`--list`, `--rate-limits` (30/day window), temporary chat, persistent
+chat + follow-up multi-turn recall all passed. Findings from that run:
+
+- Chat **requires `modelMode`** (`MODEL_MODE_FAST` etc.). `modelName:
+  "fast"` → `Model is not found` (code 7); `modelName: "grok-3"` alone →
+  reply text `Invalid request. Please update your client.`
+  `MODEL_MODE_AUTO` was also `Model is not found` for this account.
+- The web client's defaults matter: `deviceEnvInfo`, 
+  `enableImageGeneration/Streaming: true`, `imageGenerationCount: 2`,
+  `enableSideBySide: true`.
+- Stream shape differs by endpoint: new conversation wraps events in
+  `result.response{...}` (+ `result.conversation`); follow-up is flat
+  `result.{token, modelResponse, userResponse, isThinking}`.
+- Chunked responses drop mid-read on some egress paths
+  (`IncompleteRead`/`RemoteDisconnected`, ~50% on `/api/auth/session`
+  from the test VM); the CLI retries with backoff.
+- Phone-extracted cookies (no `cf_clearance`) work from VM egress —
+  unlike the Gemini/Claude cookie-transfer failures.
+
+Browser (DOM) mode remains available; `--http` is the verified path.
