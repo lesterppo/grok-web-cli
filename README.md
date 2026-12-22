@@ -39,6 +39,11 @@ python grok.py call-path POST /rest/media/canvas/list --body '{}'
 python grok.py app --search Chat/     # Android app gRPC surface (237 methods)
 python grok.py whoami | settings | automations | workspaces | voices
 
+Image generation works through the chat stream ("Draw a ..." phrasing);
+generated media arrives as cardAttachment events — `extract_media(events)`
+in grok.py returns download descriptors (assets.x.ai URLs). Video
+generation depends on your plan/quota.
+
 # Agent-native token-efficient output (JSON pointer, ~50 tokens)
 python grok.py -o /tmp/out.md "What is the meaning of life?"
 # → {"ok":true,"f":"/tmp/out.md","s":450,"b":2,"m":"fast","t":2.2}
