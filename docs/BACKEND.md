@@ -184,3 +184,12 @@ targetSdk 36, 58 MB, 7 dex files — static analysis only, never run.
   real completions; destructive gate and missing-param errors verified.
 - Authenticated deep test of the new dispatcher still needs a fresh
   `sso` jar (the 2026-12-22 jar was deleted after verification).
+- Authenticated dispatcher deep test 2026-12-23 (fresh phone sso jar,
+  deleted after): doctor authenticated; whoami/settings/automations/
+  workspaces/assets/voices/subscriptions/usage/models/rate-limits/
+  conversation list/media-canvas-list all OK; temporary chat exact;
+  create→get→delete throwaway conversation OK. Two server-side 500s
+  (code 13): `chatGetMemory` ("Failed to get memory", also with
+  `{"conversationIds":[]}`) and `chatGetConversationStarters`
+  (database error creating starters) — requests reach the backend,
+  failures are upstream, not CLI payload errors.
